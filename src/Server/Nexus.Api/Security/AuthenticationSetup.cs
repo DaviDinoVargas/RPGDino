@@ -2,6 +2,7 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Nexus.Application.Abstractions;
+using Nexus.Domain;
 using Nexus.Infrastructure.Security;
 
 namespace Nexus.Api.Security;
@@ -40,6 +41,24 @@ internal static class AuthenticationSetup
                         }
 
                         return Task.CompletedTask;
+                    },
+
+                    // Um token só vale enquanto a identidade existir e não estiver revogada.
+                    OnTokenValidated = async context =>
+                    {
+                        var subject = context.Principal?.FindFirst(NexusClaims.Subject)?.Value;
+                        if (!Guid.TryParse(subject, out var id))
+                        {
+                            context.Fail("Token sem identidade.");
+                            return;
+                        }
+
+                        var identities = context.HttpContext.RequestServices.GetRequiredService<IIdentityRepository>();
+                        var identity = await identities.FindAsync(new IdentityId(id), context.HttpContext.RequestAborted);
+                        if (identity is null || identity.IsRevoked)
+                        {
+                            context.Fail("Identidade revogada.");
+                        }
                     },
                 };
             });

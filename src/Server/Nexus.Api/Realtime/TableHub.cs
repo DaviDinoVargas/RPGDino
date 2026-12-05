@@ -29,6 +29,7 @@ public sealed class TableHub(RoomService rooms, ConnectionRegistry registry, Tim
         var user = Context.User!;
         var actor = user.ToActor();
         await Groups.AddToGroupAsync(Context.ConnectionId, IdentityGroup(actor.Id));
+        registry.Track(Context.ConnectionId, actor.Id, Context);
 
         if (user.RoomScope() is not { } roomId)
         {
