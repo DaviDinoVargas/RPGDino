@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Nexus.Application.Abstractions;
+using Nexus.Infrastructure.Hosting;
 using Nexus.Infrastructure.Persistence;
 using Nexus.Infrastructure.Storage;
 
@@ -12,7 +14,8 @@ public static class DependencyInjection
     {
         paths.EnsureCreated();
         services.AddSingleton(paths);
-        services.AddSingleton(TimeProvider.System);
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<IHostSettingsStore, HostSettingsStore>();
 
         services.AddDbContext<NexusDbContext>(options =>
             options.UseSqlite($"Data Source={paths.Database};Foreign Keys=True;Pooling=True"));
