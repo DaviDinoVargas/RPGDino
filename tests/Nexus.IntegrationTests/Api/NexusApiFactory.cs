@@ -13,7 +13,20 @@ namespace Nexus.IntegrationTests.Api;
 /// <summary>Servidor completo em memória com banco SQLite real numa pasta temporária.</summary>
 public sealed class NexusApiFactory : WebApplicationFactory<Program>
 {
-    private readonly TempDataDirectory _directory = new();
+    private readonly TempDataDirectory _directory;
+    private readonly bool _ownsDirectory;
+
+    public NexusApiFactory()
+        : this(new TempDataDirectory(), ownsDirectory: true)
+    {
+    }
+
+    /// <summary>Reabre um servidor sobre uma pasta de dados existente (simula reiniciar o anfitrião).</summary>
+    public NexusApiFactory(TempDataDirectory directory, bool ownsDirectory = false)
+    {
+        _directory = directory;
+        _ownsDirectory = ownsDirectory;
+    }
 
     public string DataDirectory => _directory.Path;
 
@@ -55,7 +68,7 @@ public sealed class NexusApiFactory : WebApplicationFactory<Program>
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-        if (disposing)
+        if (disposing && _ownsDirectory)
         {
             _directory.Dispose();
         }
