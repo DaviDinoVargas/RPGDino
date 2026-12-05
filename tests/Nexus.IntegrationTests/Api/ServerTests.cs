@@ -6,7 +6,7 @@ namespace Nexus.IntegrationTests.Api;
 public sealed class ServerTests
 {
     [Fact]
-    public async Task Health_ReportsVersion()
+    public async Task Health_ReportsVersionAndBranding()
     {
         await using var factory = new NexusApiFactory();
         using var client = factory.CreateClient();
@@ -15,6 +15,8 @@ public sealed class ServerTests
 
         Assert.Equal("ok", health?.Status);
         Assert.False(string.IsNullOrWhiteSpace(health?.Version));
+        Assert.Equal("Nexus Tabletop", health?.ProductName);
+        Assert.Equal("pt-BR", health?.Language);
     }
 
     [Fact]
@@ -52,5 +54,5 @@ public sealed class ServerTests
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
-    private sealed record Health(string Status, string Version);
+    private sealed record Health(string Status, string Version, string ProductName, string Language);
 }
