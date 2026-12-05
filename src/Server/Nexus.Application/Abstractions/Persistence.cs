@@ -40,6 +40,8 @@ public interface IIdentityRepository
 
     Task<PlayerIdentity?> FindHostAsync(CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<PlayerIdentity>> ListPlayersAsync(CancellationToken cancellationToken = default);
+
     void Add(PlayerIdentity identity);
 }
 

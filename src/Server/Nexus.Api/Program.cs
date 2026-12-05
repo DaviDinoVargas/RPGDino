@@ -8,6 +8,7 @@ using Nexus.Api.Realtime;
 using Nexus.Api.Security;
 using Nexus.Application;
 using Nexus.Application.Abstractions;
+using Nexus.Domain.Identity;
 using Nexus.Domain.Rooms;
 using Nexus.Infrastructure;
 using Nexus.Infrastructure.Hosting;
@@ -48,6 +49,7 @@ builder.Services.AddScoped<IDomainEventSubscriber<ParticipantDecided>>(sp => sp.
 builder.Services.AddScoped<IDomainEventSubscriber<RoomStatusChanged>>(sp => sp.GetRequiredService<RoomNotifications>());
 builder.Services.AddScoped<IDomainEventSubscriber<RoomCodeRegenerated>>(sp => sp.GetRequiredService<RoomNotifications>());
 builder.Services.AddScoped<IDomainEventSubscriber<ParticipantPermissionsChanged>>(sp => sp.GetRequiredService<RoomNotifications>());
+builder.Services.AddScoped<IDomainEventSubscriber<IdentityRevoked>, IdentityNotifications>();
 builder.Services.AddSignalR(options => options.MaximumReceiveMessageSize = 64 * 1024)
     .AddJsonProtocol(options => options.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -82,6 +84,7 @@ app.MapIdentityEndpoints();
 app.MapCampaignEndpoints();
 app.MapRoomEndpoints();
 app.MapHostEndpoints();
+app.MapAdministrationEndpoints();
 app.MapHub<TableHub>(TableHub.Path);
 
 app.MapWebClient();
