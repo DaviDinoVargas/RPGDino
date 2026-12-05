@@ -57,6 +57,9 @@ internal sealed class IdentityRepository(NexusDbContext db) : IIdentityRepositor
     public Task<PlayerIdentity?> FindHostAsync(CancellationToken cancellationToken = default) =>
         db.Identities.FirstOrDefaultAsync(i => i.IsHost, cancellationToken);
 
+    public async Task<IReadOnlyList<PlayerIdentity>> ListPlayersAsync(CancellationToken cancellationToken = default) =>
+        await db.Identities.Where(i => !i.IsHost).OrderByDescending(i => i.LastSeenAt).ToListAsync(cancellationToken);
+
     public void Add(PlayerIdentity identity) => db.Identities.Add(identity);
 }
 

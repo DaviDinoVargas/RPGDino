@@ -55,7 +55,15 @@ public sealed class PlayerIdentity : AggregateRoot<IdentityId>
             throw new DomainRuleException("identidade_do_mestre", "A identidade do mestre não pode ser revogada.");
         }
 
-        RevokedAt ??= now;
+        if (RevokedAt is not null)
+        {
+            return;
+        }
+
+        RevokedAt = now;
         Touch();
+        Raise(new IdentityRevoked(Id, now));
     }
 }
+
+public sealed record IdentityRevoked(IdentityId IdentityId, DateTimeOffset OccurredAt) : IDomainEvent;
