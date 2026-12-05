@@ -6,7 +6,7 @@ using Nexus.Application.Abstractions;
 namespace Nexus.Infrastructure.Network;
 
 /// <summary>Lista os endereços IPv4 ativos do computador do mestre e identifica redes Tailscale.</summary>
-internal sealed class NetworkAddressProvider : INetworkAddressProvider
+public sealed class NetworkAddressProvider : INetworkAddressProvider
 {
     public IReadOnlyList<NetworkAddress> GetAddresses()
     {
@@ -33,8 +33,16 @@ internal sealed class NetworkAddressProvider : INetworkAddressProvider
         return [.. result.OrderBy(a => a.Kind).ThenBy(a => a.Address, StringComparer.Ordinal)];
     }
 
+    private static readonly string[] VirtualMarkers = ["vEthernet", "Hyper-V", "WSL", "Docker", "VirtualBox", "VMware", "Virtual Adapter"];
+
     public static NetworkAddressKind Classify(IPAddress ip, string name, string description)
     {
+        ArgumentNullException.ThrowIfNull(ip);
+        if (VirtualMarkers.Any(m => name.Contains(m, StringComparison.OrdinalIgnoreCase) || description.Contains(m, StringComparison.OrdinalIgnoreCase)))
+        {
+            return NetworkAddressKind.Virtual;
+        }
+
         var b = ip.GetAddressBytes();
         var tailscaleRange = b[0] == 100 && b[1] >= 64 && b[1] <= 127; // 100.64.0.0/10 (CGNAT usado pelo Tailscale)
         if (tailscaleRange && (name.Contains("tailscale", StringComparison.OrdinalIgnoreCase)

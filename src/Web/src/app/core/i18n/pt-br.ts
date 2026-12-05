@@ -225,6 +225,7 @@ export const PT_BR = {
   'config.semEnderecos': 'Nenhum endereço de rede ativo encontrado.',
   'config.tipo.Lan': 'Rede local',
   'config.tipo.Tailscale': 'Tailscale',
+  'config.tipo.Virtual': 'Adaptador virtual',
   'config.tipo.Other': 'Outro',
   'config.ajudaLan': 'Mesma casa ou mesmo Wi-Fi: use o endereço de rede local.',
   'config.ajudaTailscale': 'À distância sem abrir portas: instale o Tailscale no seu computador e no dos jogadores.',

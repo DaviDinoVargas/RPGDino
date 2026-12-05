@@ -23,6 +23,9 @@ public enum NetworkAddressKind
     Lan,
     Tailscale,
     Other,
+
+    /// <summary>Adaptador virtual (WSL, Hyper-V, Docker, VMs): raramente alcançável pelos jogadores.</summary>
+    Virtual,
 }
 
 public sealed record NetworkAddress(string Address, NetworkAddressKind Kind, string InterfaceName);

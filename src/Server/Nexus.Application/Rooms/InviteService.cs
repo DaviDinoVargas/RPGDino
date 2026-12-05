@@ -23,7 +23,8 @@ public sealed class InviteService(
 
         if (runtime.ListeningOnLan)
         {
-            foreach (var address in network.GetAddresses())
+            // Adaptadores virtuais (WSL, Hyper-V) aparecem só nas configurações; no convite confundem o jogador.
+            foreach (var address in network.GetAddresses().Where(a => a.Kind != NetworkAddressKind.Virtual))
             {
                 var (kind, label) = address.Kind switch
                 {

@@ -227,6 +227,7 @@ export const EN: Record<TranslationKey, string> = {
   'config.semEnderecos': 'No active network address found.',
   'config.tipo.Lan': 'Local network',
   'config.tipo.Tailscale': 'Tailscale',
+  'config.tipo.Virtual': 'Virtual adapter',
   'config.tipo.Other': 'Other',
   'config.ajudaLan': 'Same house or Wi-Fi: use the local network address.',
   'config.ajudaTailscale': "Remote without opening ports: install Tailscale on your computer and the players' computers.",
