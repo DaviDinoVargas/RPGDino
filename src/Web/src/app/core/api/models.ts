@@ -221,7 +221,7 @@ export interface HostSettingsView {
 
 export interface NetworkAddress {
   address: string;
-  kind: 'Lan' | 'Tailscale' | 'Other';
+  kind: 'Lan' | 'Tailscale' | 'Other' | 'Virtual';
   interfaceName: string;
 }
 
