@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Nexus.Application.Abstractions;
 using Nexus.Infrastructure.Hosting;
+using Nexus.Infrastructure.Network;
 using Nexus.Infrastructure.Persistence;
 using Nexus.Infrastructure.Security;
 using Nexus.Infrastructure.Storage;
@@ -32,6 +33,8 @@ public static class DependencyInjection
         services.AddScoped<IOperationLog, OperationLog>();
         services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
         services.AddSingleton<ICampaignFileStore, CampaignFileStore>();
+        services.AddSingleton<INetworkAddressProvider, NetworkAddressProvider>();
+        services.AddSingleton<IQrCodeRenderer, QrCodeRenderer>();
 
         return services;
     }

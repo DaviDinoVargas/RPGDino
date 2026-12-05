@@ -4,8 +4,11 @@ using System.Text.Json.Serialization;
 using Nexus.Api.Endpoints;
 using Nexus.Api.ErrorHandling;
 using Nexus.Api.Hosting;
+using Nexus.Api.Realtime;
 using Nexus.Api.Security;
 using Nexus.Application;
+using Nexus.Application.Abstractions;
+using Nexus.Domain.Rooms;
 using Nexus.Infrastructure;
 using Nexus.Infrastructure.Hosting;
 using Nexus.Infrastructure.Persistence;
@@ -36,6 +39,17 @@ builder.Host.UseSerilog((context, logger) => logger
 builder.Services.AddInfrastructure(paths);
 builder.Services.AddApplication();
 builder.Services.AddNexusSecurity();
+builder.Services.AddSingleton<IServerRuntime>(new ServerRuntime(portOverride ?? hostSettings.Port, hostSettings.ListenOnLan));
+builder.Services.AddSingleton<ConnectionRegistry>();
+builder.Services.AddSingleton<IPresenceTracker>(sp => sp.GetRequiredService<ConnectionRegistry>());
+builder.Services.AddScoped<RoomNotifications>();
+builder.Services.AddScoped<IDomainEventSubscriber<ParticipantJoinRequested>>(sp => sp.GetRequiredService<RoomNotifications>());
+builder.Services.AddScoped<IDomainEventSubscriber<ParticipantDecided>>(sp => sp.GetRequiredService<RoomNotifications>());
+builder.Services.AddScoped<IDomainEventSubscriber<RoomStatusChanged>>(sp => sp.GetRequiredService<RoomNotifications>());
+builder.Services.AddScoped<IDomainEventSubscriber<RoomCodeRegenerated>>(sp => sp.GetRequiredService<RoomNotifications>());
+builder.Services.AddScoped<IDomainEventSubscriber<ParticipantPermissionsChanged>>(sp => sp.GetRequiredService<RoomNotifications>());
+builder.Services.AddSignalR(options => options.MaximumReceiveMessageSize = 64 * 1024)
+    .AddJsonProtocol(options => options.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddProblemDetails();
@@ -66,6 +80,9 @@ app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version }))
 
 app.MapIdentityEndpoints();
 app.MapCampaignEndpoints();
+app.MapRoomEndpoints();
+app.MapHostEndpoints();
+app.MapHub<TableHub>(TableHub.Path);
 
 app.MapWebClient();
 
