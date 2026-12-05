@@ -10,6 +10,8 @@ export const routes: Routes = [
       { path: '', loadComponent: () => import('./features/master/campaigns.page').then((m) => m.CampaignsPage) },
       { path: 'campanhas/:id', loadComponent: () => import('./features/master/campaign.page').then((m) => m.CampaignPage) },
       { path: 'salas/:id', loadComponent: () => import('./features/master/room-console.page').then((m) => m.RoomConsolePage) },
+      { path: 'configuracoes', loadComponent: () => import('./features/master/settings.page').then((m) => m.SettingsPage) },
+      { path: 'auditoria', loadComponent: () => import('./features/master/audit.page').then((m) => m.AuditPage) },
     ],
   },
   { path: 'preferencias', loadComponent: () => import('./features/shared/preferences.page').then((m) => m.PreferencesPage) },
