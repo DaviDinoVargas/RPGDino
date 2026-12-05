@@ -14,6 +14,9 @@ export const routes: Routes = [
       { path: 'auditoria', loadComponent: () => import('./features/master/audit.page').then((m) => m.AuditPage) },
     ],
   },
+  { path: 'entrar', loadComponent: () => import('./features/player/join.page').then((m) => m.JoinPage) },
+  { path: 'entrar/:codigo', loadComponent: () => import('./features/player/join.page').then((m) => m.JoinPage) },
+  { path: 'sala/:id', loadComponent: () => import('./features/player/lobby.page').then((m) => m.LobbyPage) },
   { path: 'preferencias', loadComponent: () => import('./features/shared/preferences.page').then((m) => m.PreferencesPage) },
   { path: '**', loadComponent: () => import('./features/shared/not-found.page').then((m) => m.NotFoundPage) },
 ];
