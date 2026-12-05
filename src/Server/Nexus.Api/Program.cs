@@ -76,7 +76,13 @@ if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>(ServerOp
 }
 
 var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0";
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version }))
+app.MapGet("/api/health", (IHostSettingsStore settings) => Results.Ok(new
+    {
+        status = "ok",
+        version,
+        productName = settings.Current.ProductName,
+        language = settings.Current.Language,
+    }))
     .WithName("Health")
     .WithTags("Servidor");
 
