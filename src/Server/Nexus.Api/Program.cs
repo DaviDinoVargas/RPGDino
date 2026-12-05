@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Reflection;
+using System.Text.Json.Serialization;
 using Nexus.Api.Endpoints;
 using Nexus.Api.ErrorHandling;
 using Nexus.Api.Hosting;
@@ -35,6 +36,8 @@ builder.Host.UseSerilog((context, logger) => logger
 builder.Services.AddInfrastructure(paths);
 builder.Services.AddApplication();
 builder.Services.AddNexusSecurity();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ProblemExceptionHandler>();
 builder.Services.AddOpenApi();
@@ -62,6 +65,7 @@ app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version }))
     .WithTags("Servidor");
 
 app.MapIdentityEndpoints();
+app.MapCampaignEndpoints();
 
 app.MapWebClient();
 
