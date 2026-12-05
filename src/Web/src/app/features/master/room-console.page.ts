@@ -1,3 +1,4 @@
+import { PresenceOverlay } from '../../core/realtime/presence-overlay';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -234,6 +235,7 @@ export class RoomConsolePage {
   private readonly confirm = inject(Confirm);
 
   protected readonly room = signal<RoomAdmin | null>(null);
+  private readonly presence = new PresenceOverlay();
   protected readonly invite = signal<RoomInvite | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly busy = signal(false);
@@ -354,7 +356,7 @@ export class RoomConsolePage {
   private async mutate(action: () => Promise<RoomAdmin>): Promise<void> {
     this.busy.set(true);
     try {
-      this.room.set(await action());
+      this.setRoom(await action());
     } catch (e) {
       const error = ApiError.from(e);
       this.toast.show(error.code === 'conflito_de_versao' ? this.i18n.t('comum.conflito') : error.message, 'erro');
@@ -366,31 +368,41 @@ export class RoomConsolePage {
 
   private async open(roomId: string): Promise<void> {
     await this.channel?.stop();
+    this.presence.reset();
     await this.reload();
     await this.loadInvite();
 
     const channel = new RealtimeChannel(() => this.session.roomToken(roomId));
     channel.on<RoomAdmin>('salaAdministrativaAtualizada', (room) => {
       if (room.id === roomId && room.version >= (this.room()?.version ?? 0)) {
-        this.room.set(room);
+        this.setRoom(room);
       }
     });
-    channel.on<{ participantId: string; online: boolean }>('presencaAlterada', (msg) =>
-      this.room.update((r) =>
-        r ? { ...r, participants: r.participants.map((p) => (p.id === msg.participantId ? { ...p, online: msg.online } : p)) } : r,
-      ),
-    );
+    channel.on<{ participantId: string; online: boolean }>('presencaAlterada', (msg) => {
+      this.presence.record(msg.participantId, msg.online);
+      const current = this.room();
+      if (current) {
+        this.setRoom(current);
+      }
+    });
     channel.on<{ displayName: string }>('pedidoDeEntrada', (msg) =>
       this.toast.show(this.i18n.t('sala.novoPedido', { nome: msg.displayName }), 'info'),
     );
-    channel.onReconnected(() => void this.reload());
+    channel.onReconnected(() => {
+      this.presence.reset();
+      void this.reload();
+    });
     this.channel = channel;
     await channel.start();
   }
 
+  private setRoom(room: RoomAdmin): void {
+    this.room.set({ ...room, participants: this.presence.apply(room.participants, (p) => p.id) });
+  }
+
   private async reload(): Promise<void> {
     try {
-      this.room.set(await this.api.room(this.id()));
+      this.setRoom(await this.api.room(this.id()));
       this.error.set(null);
     } catch (e) {
       this.error.set(ApiError.from(e).message);

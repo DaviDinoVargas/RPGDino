@@ -1,3 +1,4 @@
+import { PresenceOverlay } from '../../core/realtime/presence-overlay';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideCrown, LucideEye, LucideHourglass, LucideShieldOff, LucideSword } from '@lucide/angular';
@@ -114,6 +115,7 @@ export class LobbyPage {
   protected readonly phase = signal<LobbyPhase>('carregando');
   protected readonly reason = signal<string>('Kicked');
   protected readonly roomStatus = ROOM_STATUS;
+  private readonly presence = new PresenceOverlay();
   protected readonly role = ROLE;
   protected readonly onlineCount = computed(() => this.state()?.members.filter((m) => m.online).length ?? 0);
   protected identityChannel: RealtimeChannel | null = null;
@@ -126,6 +128,7 @@ export class LobbyPage {
 
   private async enter(roomId: string): Promise<void> {
     await this.stopAll();
+    this.presence.reset();
     try {
       const state = await this.api.roomState(roomId);
       this.state.set(state);
@@ -185,28 +188,37 @@ export class LobbyPage {
 
     const channel = new RealtimeChannel(() => this.session.roomToken(roomId));
     channel.on('salaAlterada', () => void this.refreshState(channel));
-    channel.on<{ participantId: string; online: boolean }>('presencaAlterada', (msg) =>
-      this.state.update((s) =>
-        s ? { ...s, members: s.members.map((m) => (m.participantId === msg.participantId ? { ...m, online: msg.online } : m)) } : s,
-      ),
-    );
+    channel.on<{ participantId: string; online: boolean }>('presencaAlterada', (msg) => {
+      this.presence.record(msg.participantId, msg.online);
+      const current = this.state();
+      if (current) {
+        this.setState(current);
+      }
+    });
     channel.on<{ reason: string }>('acessoRevogado', (msg) => {
       this.session.forgetRoom(roomId);
       this.reason.set(msg.reason);
       this.phase.set('sem-acesso');
       void channel.stop();
     });
-    channel.onReconnected(() => void this.refreshState(channel));
+    channel.onReconnected(() => {
+      this.presence.reset();
+      void this.refreshState(channel);
+    });
     this.roomChannel = channel;
     await channel.start();
     await this.refreshState(channel);
     this.phase.set('na-sala');
   }
 
+  private setState(state: RoomState): void {
+    this.state.set({ ...state, members: this.presence.apply(state.members, (m) => m.participantId) });
+  }
+
   /** Estado autorizado vindo do servidor; descarta a projeção anterior por completo. */
   private async refreshState(channel: RealtimeChannel): Promise<void> {
     try {
-      this.state.set(await channel.invoke<RoomState>('GetState'));
+      this.setState(await channel.invoke<RoomState>('GetState'));
     } catch {
       // A reconexão automática tentará novamente.
     }
