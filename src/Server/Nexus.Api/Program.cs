@@ -41,6 +41,15 @@ builder.Services.AddInfrastructure(paths);
 builder.Services.AddApplication();
 builder.Services.AddNexusSecurity();
 builder.Services.AddSingleton<IServerRuntime>(new ServerRuntime(portOverride ?? hostSettings.Port, hostSettings.ListenOnLan));
+
+// Iniciado pelo aplicativo desktop: acompanha o processo pai e desliga junto com ele.
+if (builder.Configuration.GetValue<int?>(ServerOptions.ParentPid) is { } parentPid)
+{
+    builder.Services.AddHostedService(sp => new ParentProcessWatchdog(
+        parentPid,
+        sp.GetRequiredService<IHostApplicationLifetime>(),
+        sp.GetRequiredService<ILogger<ParentProcessWatchdog>>()));
+}
 builder.Services.AddSingleton<ConnectionRegistry>();
 builder.Services.AddSingleton<IPresenceTracker>(sp => sp.GetRequiredService<ConnectionRegistry>());
 builder.Services.AddScoped<RoomNotifications>();
