@@ -65,6 +65,8 @@ await app.Services.InitializeDatabaseAsync();
 app.UseExceptionHandler();
 app.UseNexusSecurityHeaders();
 app.UseSerilogRequestLogging();
+var webClient = app.UseWebClientFiles();
+app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -93,7 +95,7 @@ app.MapHostEndpoints();
 app.MapAdministrationEndpoints();
 app.MapHub<TableHub>(TableHub.Path);
 
-app.MapWebClient();
+app.MapWebClientFallback(webClient);
 
 // Linha lida pelo aplicativo desktop para saber quando abrir a janela.
 app.Lifetime.ApplicationStarted.Register(() =>

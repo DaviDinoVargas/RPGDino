@@ -30,10 +30,18 @@ public sealed class NexusApiFactory : WebApplicationFactory<Program>
 
     public string DataDirectory => _directory.Path;
 
+    /// <summary>Pasta opcional com a interface compilada (index.html e pacotes).</summary>
+    public string? WebRoot { get; init; }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
         builder.UseSetting(ServerOptions.DataDirectory, _directory.Path);
+        if (WebRoot is not null)
+        {
+            builder.UseSetting(ServerOptions.WebRoot, WebRoot);
+        }
+
         builder.ConfigureServices(services => services.AddSingleton<IStartupFilter, RemoteAddressFilter>());
     }
 
