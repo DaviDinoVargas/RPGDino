@@ -1,0 +1,30 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Nexus.Application.Abstractions;
+using Nexus.Infrastructure.Persistence;
+using Nexus.Infrastructure.Storage;
+
+namespace Nexus.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, NexusPaths paths)
+    {
+        paths.EnsureCreated();
+        services.AddSingleton(paths);
+        services.AddSingleton(TimeProvider.System);
+
+        services.AddDbContext<NexusDbContext>(options =>
+            options.UseSqlite($"Data Source={paths.Database};Foreign Keys=True;Pooling=True"));
+
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<ICampaignRepository, CampaignRepository>();
+        services.AddScoped<IRoomRepository, RoomRepository>();
+        services.AddScoped<IIdentityRepository, IdentityRepository>();
+        services.AddScoped<IAuditLog, AuditLog>();
+        services.AddScoped<IOperationLog, OperationLog>();
+        services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
+
+        return services;
+    }
+}
