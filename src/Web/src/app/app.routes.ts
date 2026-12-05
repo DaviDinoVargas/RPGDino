@@ -9,6 +9,7 @@ export const routes: Routes = [
     children: [
       { path: '', loadComponent: () => import('./features/master/campaigns.page').then((m) => m.CampaignsPage) },
       { path: 'campanhas/:id', loadComponent: () => import('./features/master/campaign.page').then((m) => m.CampaignPage) },
+      { path: 'salas/:id', loadComponent: () => import('./features/master/room-console.page').then((m) => m.RoomConsolePage) },
     ],
   },
   { path: 'preferencias', loadComponent: () => import('./features/shared/preferences.page').then((m) => m.PreferencesPage) },
