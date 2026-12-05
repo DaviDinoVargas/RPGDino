@@ -20,4 +20,4 @@ jobs:
       - name: Compilar (análise estática como erro)
         run: dotnet build NexusTabletop.slnx --no-restore -c Release
       - name: Testes
-        run: dotnet test NexusTabletop.slnx --no-build -c Release
+        run: dotnet test --solution NexusTabletop.slnx --no-build -c Release
