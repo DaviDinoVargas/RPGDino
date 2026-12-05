@@ -17,9 +17,12 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
-    provideAppInitializer(async () => {
-      await inject(PreferencesStore).load();
-      await Promise.all([inject(SessionStore).initialize(), inject(BrandStore).load()]);
+    provideAppInitializer(() => {
+      // inject() só vale de forma síncrona: resolve tudo antes do primeiro await.
+      const preferences = inject(PreferencesStore);
+      const session = inject(SessionStore);
+      const brand = inject(BrandStore);
+      return preferences.load().then(() => Promise.all([session.initialize(), brand.load()]));
     }),
   ],
 };
