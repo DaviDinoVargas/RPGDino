@@ -1,7 +1,10 @@
 using System.Globalization;
 using System.Reflection;
+using Nexus.Api.Endpoints;
 using Nexus.Api.ErrorHandling;
 using Nexus.Api.Hosting;
+using Nexus.Api.Security;
+using Nexus.Application;
 using Nexus.Infrastructure;
 using Nexus.Infrastructure.Hosting;
 using Nexus.Infrastructure.Persistence;
@@ -30,6 +33,8 @@ builder.Host.UseSerilog((context, logger) => logger
         formatProvider: CultureInfo.InvariantCulture));
 
 builder.Services.AddInfrastructure(paths);
+builder.Services.AddApplication();
+builder.Services.AddNexusSecurity();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ProblemExceptionHandler>();
 builder.Services.AddOpenApi();
@@ -41,6 +46,9 @@ await app.Services.InitializeDatabaseAsync();
 app.UseExceptionHandler();
 app.UseNexusSecurityHeaders();
 app.UseSerilogRequestLogging();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseRateLimiter();
 
 if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>(ServerOptions.ExposeApiDocs))
 {
@@ -52,6 +60,8 @@ var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? 
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version }))
     .WithName("Health")
     .WithTags("Servidor");
+
+app.MapIdentityEndpoints();
 
 app.MapWebClient();
 
