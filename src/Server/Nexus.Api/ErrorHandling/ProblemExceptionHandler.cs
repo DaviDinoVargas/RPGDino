@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Nexus.Application.Abstractions;
 using Nexus.SharedKernel;
 
 namespace Nexus.Api.ErrorHandling;
@@ -20,6 +21,7 @@ internal sealed partial class ProblemExceptionHandler(IProblemDetailsService pro
                 v.Errors.GroupBy(e => e.PropertyName).ToDictionary(g => g.Key, g => g.Select(e => e.ErrorMessage).ToArray())),
             ConcurrencyConflictException c => (StatusCodes.Status409Conflict, c.Code, c.Message, null),
             DomainRuleException d => (StatusCodes.Status409Conflict, d.Code, d.Message, null),
+            AuthenticationFailedException a => (StatusCodes.Status401Unauthorized, "nao_autenticado", a.Message, null),
             NotFoundException n => (StatusCodes.Status404NotFound, "nao_encontrado", n.Message, null),
             ForbiddenException f => (StatusCodes.Status403Forbidden, "proibido", f.Message, null),
             UnauthorizedAccessException => (StatusCodes.Status403Forbidden, "proibido", "Acesso negado.", null),
