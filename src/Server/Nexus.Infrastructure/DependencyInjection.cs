@@ -31,6 +31,7 @@ public static class DependencyInjection
         services.AddScoped<IAuditLog, AuditLog>();
         services.AddScoped<IOperationLog, OperationLog>();
         services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
+        services.AddSingleton<ICampaignFileStore, CampaignFileStore>();
 
         return services;
     }
