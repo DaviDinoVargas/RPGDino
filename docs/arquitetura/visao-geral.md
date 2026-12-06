@@ -115,9 +115,9 @@ A janela carrega a interface pelo mesmo endereço que os jogadores usam; nenhuma
 
 | Modo | Como o jogador chega | Observações |
 | --- | --- | --- |
-| Rede local | `http://192.168.x.x:47110/entrar/CODIGO` | Padrão. Exige liberar a porta no firewall do Windows na primeira execução. |
+| Rede local | `http://192.168.x.x:47110/entrar/CODIGO` | Exige ligar *Aceitar conexões da rede* e liberar o servidor no firewall do Windows. |
 | Tailscale | `http://100.x.y.z:47110/...` | Recomendado à distância: sem abrir portas, funciona atrás de CGNAT. |
 | IP público / domínio | Endereço configurado + redirecionamento de porta no roteador | Sem TLS nesta fase: prefira Tailscale. |
-| Somente este computador | `ListenOnLan = false` | O servidor escuta apenas em 127.0.0.1. |
+| Somente este computador | `ListenOnLan = false` | Padrão. O servidor escuta apenas em 127.0.0.1. |
 
 Pendente: modo relay/túnel com TLS para quem não pode usar Tailscale (ver [roadmap](../roadmap.md)).
