@@ -66,8 +66,16 @@ public sealed class NexusPaths
     /// </summary>
     public static string SafeCombine(string baseDirectory, string relativePath)
     {
+        ArgumentNullException.ThrowIfNull(relativePath);
         var basePath = Path.GetFullPath(baseDirectory);
-        var combined = Path.GetFullPath(Path.Combine(basePath, relativePath));
+        // '\' também é separador aqui: caminhos vindos de clientes Windows não podem escapar da pasta em outros sistemas.
+        var normalized = relativePath.Replace('\\', '/');
+        if (Path.IsPathRooted(normalized) || normalized.Split('/').Contains(".."))
+        {
+            throw new UnauthorizedAccessException("Caminho fora da pasta permitida.");
+        }
+
+        var combined = Path.GetFullPath(Path.Combine(basePath, normalized));
         var prefix = basePath.EndsWith(Path.DirectorySeparatorChar) ? basePath : basePath + Path.DirectorySeparatorChar;
         if (!combined.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
         {

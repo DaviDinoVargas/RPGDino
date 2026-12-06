@@ -132,6 +132,8 @@ public sealed class PersistenceTests
     [InlineData("../fora.txt")]
     [InlineData("..\\..\\windows\\system32")]
     [InlineData("sub/../../fora")]
+    [InlineData("sub\\..\\..\\fora")]
+    [InlineData("/etc/passwd")]
     public void SafeCombine_RejectsPathTraversal(string relative)
     {
         using var dir = new TempDataDirectory();
