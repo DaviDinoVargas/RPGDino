@@ -254,6 +254,7 @@ public sealed class RoomFlowTests
         var invite = await host.GetFromJsonAsync<InviteDto>($"/api/salas/{room.Id}/convite");
 
         Assert.Equal(room.AccessCode, invite!.AccessCodeDisplay);
+        Assert.False(invite.ListeningOnLan);
         var local = Assert.Single(invite.Links, l => l.Kind == "local");
         Assert.EndsWith($"/entrar/{room.AccessCode.Replace("-", string.Empty, StringComparison.Ordinal)}", local.Url, StringComparison.Ordinal);
         Assert.StartsWith("<svg", local.QrSvg.TrimStart(), StringComparison.Ordinal);

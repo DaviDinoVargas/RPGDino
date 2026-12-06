@@ -5,14 +5,14 @@ As configurações ficam em **Mestre → Configurações** e são gravadas em `%
 | Opção | Padrão | Efeito |
 | --- | --- | --- |
 | Porta | 47110 | Porta HTTP do servidor. Exige reiniciar o aplicativo. |
-| Aceitar conexões da rede | ligado | Desligado, o servidor escuta só em `127.0.0.1` (apenas este computador). Exige reiniciar. |
+| Aceitar conexões da rede | desligado | Desligado, o servidor escuta só em `127.0.0.1` (apenas este computador). Ligado, aceita jogadores de outros computadores. Exige reiniciar. |
 | Endereço público | vazio | IP ou domínio incluído nos convites para conexão direta pela internet. |
 | Nome exibido | Nexus Tabletop | Aparece no topo e na aba do navegador de todos. |
 | Idioma padrão | pt-BR | Idioma inicial de quem ainda não escolheu um nas preferências. |
 
 ## Jogando pela rede local
 
-Basta compartilhar o link de **Rede local** do convite (ou o QR Code). Se ninguém conseguir entrar, verifique se o Windows liberou o `nexus-server` em redes privadas: *Segurança do Windows → Firewall → Permitir um aplicativo*.
+Por padrão o servidor atende só este computador e o Windows não pergunta nada sobre o firewall. Para receber jogadores, ligue **Aceitar conexões da rede** e reinicie o aplicativo; o Windows então pede permissão para o `nexus-server` (permita em redes privadas). Depois compartilhe o link de **Rede local** do convite (ou o QR Code). Se ninguém conseguir entrar, verifique se o Windows liberou o `nexus-server` em redes privadas: *Segurança do Windows → Firewall → Permitir um aplicativo*.
 
 ## Jogando à distância
 
