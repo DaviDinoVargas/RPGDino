@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Server/">
+    <Project Path="src/Server/Nexus.Api/Nexus.Api.csproj" />
+    <Project Path="src/Server/Nexus.Application/Nexus.Application.csproj" />
+    <Project Path="src/Server/Nexus.Domain/Nexus.Domain.csproj" />
+    <Project Path="src/Server/Nexus.Infrastructure/Nexus.Infrastructure.csproj" />
+    <Project Path="src/Server/Nexus.SharedKernel/Nexus.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nexus.ArchitectureTests/Nexus.ArchitectureTests.csproj" />
+    <Project Path="tests/Nexus.IntegrationTests/Nexus.IntegrationTests.csproj" />
+    <Project Path="tests/Nexus.UnitTests/Nexus.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,8 @@
+# Convenções específicas dos projetos de teste
+[*.cs]
+# Nomes de testes no formato Metodo_Cenario_Resultado
+dotnet_diagnostic.CA1707.severity = none
+# Classes de teste não precisam ser seladas nem expor tipos públicos documentados
+dotnet_diagnostic.CA1515.severity = none
+# Testes de integração curtos dispensam o token de cancelamento do xUnit
+dotnet_diagnostic.xUnit1051.severity = suggestion

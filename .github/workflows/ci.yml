@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  servidor:
+    name: Servidor (.NET)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restaurar
+        run: dotnet restore NexusTabletop.slnx
+      - name: Compilar (análise estática como erro)
+        run: dotnet build NexusTabletop.slnx --no-restore -c Release
+      - name: Testes
+        run: dotnet test --solution NexusTabletop.slnx --no-build -c Release
+
+  cliente:
+    name: Cliente web (Angular)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/Web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/Web/package-lock.json
+      - name: Instalar dependências
+        run: npm ci
+      - name: Testes
+        run: npx ng test --watch=false
+      - name: Compilar
+        run: npx ng build
