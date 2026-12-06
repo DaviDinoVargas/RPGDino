@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+- O servidor passa a escutar apenas neste computador (`127.0.0.1`) por padrão; a rede local é ligada pelo mestre em Configurações. Instalações novas não disparam o aviso do firewall do Windows.
+
 ## [0.1.0] — 2026-12-06 — Fase 1: Fundação
 
 ### Adicionado

@@ -51,7 +51,7 @@ Tudo que chega pela rede é tratado como hostil, inclusive de jogadores aprovado
 
 - **Sem HTTPS na rede local**: certificados confiáveis para IPs privados exigem uma CA local instalada nos jogadores. Será tratado junto do modo relay/túnel.
 - **Quem tem acesso ao PC do mestre tem acesso à mesa**: é o modelo local-first; o sistema operacional protege a pasta de dados.
-- **Firewall do Windows**: na primeira execução o Windows pergunta se o servidor pode aceitar conexões; recusar impede jogadores na rede, e o mestre pode desligar a escuta em rede nas configurações.
+- **Firewall do Windows**: o servidor nasce escutando só em `127.0.0.1`, sem expor portas. Só ao ligar *Aceitar conexões da rede* o Windows pergunta se ele pode aceitar conexões; recusar impede jogadores na rede, sem afetar o uso local.
 
 ## Revisão
 

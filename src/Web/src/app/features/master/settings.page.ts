@@ -88,7 +88,7 @@ export class SettingsPage {
   protected readonly view = signal<HostSettingsView | null>(null);
   protected readonly addresses = signal<NetworkAddress[]>([]);
   protected readonly busy = signal(false);
-  protected form: HostSettings = { port: 47110, listenOnLan: true, publicAddress: null, language: 'pt-BR', productName: 'Nexus Tabletop' };
+  protected form: HostSettings = { port: 47110, listenOnLan: false, publicAddress: null, language: 'pt-BR', productName: 'Nexus Tabletop' };
   protected publicAddress = '';
 
   constructor() {
