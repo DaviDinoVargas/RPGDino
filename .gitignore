@@ -496,9 +496,6 @@ src/Desktop/node_modules/
 *.db
 *.db-shm
 *.db-wal
-# Ferramentas locais de editor/assistentes
-.claude/
-CLAUDE.md
-.cursor/
+# Configurações locais de editor
 .vscode/*
 !.vscode/extensions.json
