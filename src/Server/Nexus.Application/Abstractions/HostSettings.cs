@@ -8,8 +8,11 @@ public sealed record HostSettings
     /// <summary>Porta HTTP do servidor local.</summary>
     public int Port { get; init; } = DefaultPort;
 
-    /// <summary>Quando verdadeiro, o servidor aceita conexões de outros computadores da rede.</summary>
-    public bool ListenOnLan { get; init; } = true;
+    /// <summary>
+    /// Quando verdadeiro, o servidor aceita conexões de outros computadores da rede.
+    /// Desligado por padrão: o mestre libera a rede quando for receber jogadores.
+    /// </summary>
+    public bool ListenOnLan { get; init; }
 
     /// <summary>Endereço público opcional (IP ou domínio) para conexão direta pela internet.</summary>
     public string? PublicAddress { get; init; }
