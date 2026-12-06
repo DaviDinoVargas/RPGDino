@@ -488,7 +488,8 @@ src/Web/dist/
 src/Web/.angular/
 # Desktop (Tauri)
 src/Desktop/src-tauri/target/
-src/Desktop/src-tauri/binaries/
+src/Desktop/src-tauri/server/
+src/Desktop/src-tauri/gen/
 src/Desktop/node_modules/
 # Dados locais gerados em desenvolvimento
 .nexus-data/

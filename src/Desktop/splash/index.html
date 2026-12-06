@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nexus Tabletop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="splash.css" />
+  </head>
+  <body>
+    <main class="card" aria-live="polite">
+      <img class="logo" src="logo.svg" alt="" width="72" height="72" />
+      <h1>Nexus Tabletop</h1>
+      <p id="status" class="status"><span class="spinner" aria-hidden="true"></span>Preparando a mesa…</p>
+      <section id="erro" class="erro" hidden>
+        <h2>Não foi possível abrir a mesa</h2>
+        <pre id="mensagem"></pre>
+        <p class="dica">Feche e abra o aplicativo novamente. Os registros ficam em <code>%LOCALAPPDATA%\NexusTabletop\Logs</code>.</p>
+      </section>
+    </main>
+    <script src="splash.js"></script>
+  </body>
+</html>
