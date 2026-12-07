@@ -14,7 +14,7 @@ import { NxPanel } from '../../ui/panel';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxPanel, NxButton, NxBadge, TranslatePipe, LucideUserX],
   template: `
-    <p class="nx-eyebrow">{{ 'auditoria.sobrelinha' | t }}</p>
+    <p class="nx-sc">{{ 'auditoria.sobrelinha' | t }}</p>
     <h1 class="nx-title mt-1 text-4xl">{{ 'auditoria.titulo' | t }}</h1>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_24rem]">
@@ -25,7 +25,7 @@ import { NxPanel } from '../../ui/panel';
           <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
               <caption class="sr-only">{{ 'auditoria.registro' | t }}</caption>
-              <thead class="nx-eyebrow border-b border-line">
+              <thead class="nx-sc border-b border-line">
                 <tr>
                   <th scope="col" class="py-2 pr-4 font-semibold">{{ 'auditoria.quando' | t }}</th>
                   <th scope="col" class="py-2 pr-4 font-semibold">{{ 'auditoria.acao' | t }}</th>

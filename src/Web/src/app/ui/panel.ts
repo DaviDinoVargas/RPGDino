@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       <header class="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
         <div class="min-w-0">
           @if (sobrelinha()) {
-            <p class="nx-eyebrow">{{ sobrelinha() }}</p>
+            <p class="nx-sc">{{ sobrelinha() }}</p>
           }
           @if (titulo()) {
             <h2 class="nx-title mt-0.5 text-2xl">{{ titulo() }}</h2>

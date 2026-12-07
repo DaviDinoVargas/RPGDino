@@ -51,7 +51,7 @@ type LobbyPhase = 'carregando' | 'aguardando' | 'na-sala' | 'sem-acesso';
         @if (state(); as s) {
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="nx-eyebrow">{{ s.campaignName }}</p>
+              <p class="nx-sc">{{ s.campaignName }}</p>
               <h1 class="nx-title mt-1 flex flex-wrap items-center gap-3 text-4xl">
                 {{ s.roomName }}
                 <nx-badge [tom]="roomStatus[s.status].tone" class="font-sans">{{ roomStatus[s.status].key | t }}</nx-badge>

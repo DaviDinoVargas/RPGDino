@@ -31,7 +31,7 @@ import { NxToastHost } from './ui/toast-host';
           <svg lucideHexagon [size]="30" [strokeWidth]="1.25" class="text-accent" aria-hidden="true"></svg>
           <span class="leading-none">
             <span class="nx-title block text-xl">{{ brand.productName() }}</span>
-            <span class="nx-eyebrow block text-[0.6rem]">{{ session.isHost() ? ('modo.mestre' | t) : ('modo.jogador' | t) }}</span>
+            <span class="nx-sc block text-[0.6rem]">{{ session.isHost() ? ('modo.mestre' | t) : ('modo.jogador' | t) }}</span>
           </span>
         </a>
 

@@ -39,7 +39,7 @@ import { ROOM_STATUS } from './status-labels';
           </label>
         </div>
         <div class="relative -mt-16 px-6 pb-6">
-          <p class="nx-eyebrow">{{ d.campaign.gameSystem || ('campanha.semSistema' | t) }}@if (d.campaign.setting) { · {{ d.campaign.setting }} }</p>
+          <p class="nx-sc">{{ d.campaign.gameSystem || ('campanha.semSistema' | t) }}@if (d.campaign.setting) { · {{ d.campaign.setting }} }</p>
           <div class="mt-1 flex flex-wrap items-end justify-between gap-4">
             <h1 class="nx-title text-4xl sm:text-5xl">{{ d.campaign.name }}</h1>
             <button nxButton variante="secundario" type="button" (click)="editing.set(!editing())" [attr.aria-expanded]="editing()">

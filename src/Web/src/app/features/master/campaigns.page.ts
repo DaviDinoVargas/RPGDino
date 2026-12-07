@@ -23,7 +23,7 @@ import { CampaignForm } from './campaign-form';
   template: `
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="nx-eyebrow">{{ 'campanhas.sobrelinha' | t }}</p>
+        <p class="nx-sc">{{ 'campanhas.sobrelinha' | t }}</p>
         <h1 class="nx-title mt-1 text-4xl sm:text-5xl">{{ 'campanhas.titulo' | t }}</h1>
       </div>
       <div class="flex items-center gap-4">

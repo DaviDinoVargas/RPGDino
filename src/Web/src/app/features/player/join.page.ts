@@ -34,7 +34,7 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
   template: `
     <div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_20rem]">
       <section>
-        <p class="nx-eyebrow">{{ 'entrada.sobrelinha' | t }}</p>
+        <p class="nx-sc">{{ 'entrada.sobrelinha' | t }}</p>
         <h1 class="nx-title mt-1 text-4xl sm:text-5xl">{{ 'entrada.titulo' | t }}</h1>
         <p class="mt-3 max-w-xl text-muted">{{ 'entrada.descricao' | t }}</p>
 

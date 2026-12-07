@@ -14,7 +14,7 @@ import { NxSwitch } from '../../ui/switch';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, NxPanel, NxField, NxSwitch, NxButton, TranslatePipe],
   template: `
-    <p class="nx-eyebrow">{{ 'prefs.sobrelinha' | t }}</p>
+    <p class="nx-sc">{{ 'prefs.sobrelinha' | t }}</p>
     <h1 class="nx-title mt-1 text-4xl">{{ 'prefs.titulo' | t }}</h1>
 
     <div class="mt-6 grid max-w-4xl gap-6 md:grid-cols-2">

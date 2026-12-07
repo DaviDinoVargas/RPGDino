@@ -17,7 +17,7 @@ import { NxSwitch } from '../../ui/switch';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, NxPanel, NxField, NxSwitch, NxButton, NxBadge, TranslatePipe, LucideNetwork, LucideTriangleAlert],
   template: `
-    <p class="nx-eyebrow">{{ 'config.sobrelinha' | t }}</p>
+    <p class="nx-sc">{{ 'config.sobrelinha' | t }}</p>
     <h1 class="nx-title mt-1 text-4xl">{{ 'config.titulo' | t }}</h1>
 
     @if (view(); as v) {
