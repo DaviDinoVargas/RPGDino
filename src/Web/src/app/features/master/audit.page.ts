@@ -46,7 +46,7 @@ import { NxPanel } from '../../ui/panel';
         }
       </nx-panel>
 
-      <nx-panel class="self-start" [titulo]="'auditoria.identidades' | t" [sobrelinha]="'auditoria.identidadesSobrelinha' | t">
+      <nx-panel class="self-start" [titulo]="'auditoria.identidades' | t">
         @if (identities().length === 0) {
           <p class="text-sm text-muted">{{ 'auditoria.semIdentidades' | t }}</p>
         } @else {

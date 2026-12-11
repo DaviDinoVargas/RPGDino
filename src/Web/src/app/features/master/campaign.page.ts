@@ -61,7 +61,7 @@ import { ROOM_STATUS } from './status-labels';
       }
 
       <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
-        <nx-panel [titulo]="'campanha.salas' | t" [sobrelinha]="'campanha.salasSobrelinha' | t">
+        <nx-panel [titulo]="'campanha.salas' | t">
           <button acoes nxButton variante="primario" tamanho="sm" type="button" (click)="creatingRoom.set(!creatingRoom())"
             [disabled]="d.campaign.status === 'Archived'" [attr.aria-expanded]="creatingRoom()">
             <svg lucidePlus [size]="16" aria-hidden="true"></svg> {{ 'sala.nova' | t }}

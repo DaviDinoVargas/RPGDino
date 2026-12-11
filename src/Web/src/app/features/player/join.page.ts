@@ -45,7 +45,7 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
         }
 
         @if (!session.identity()) {
-          <nx-panel class="mt-6" [titulo]="'entrada.quemEVoce' | t" [sobrelinha]="'entrada.passo1' | t">
+          <nx-panel class="mt-6" [titulo]="'entrada.quemEVoce' | t">
             <form class="grid gap-4" (ngSubmit)="createIdentity()">
               <nx-field [rotulo]="'entrada.seuNome' | t" para="entrada-nome" [dica]="'entrada.seuNomeDica' | t">
                 <input id="entrada-nome" name="nome" class="nx-input" [(ngModel)]="name" maxlength="40" autocomplete="nickname" required />
@@ -56,7 +56,7 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
             </form>
           </nx-panel>
         } @else {
-          <nx-panel class="mt-6" [titulo]="'entrada.codigoTitulo' | t" [sobrelinha]="'entrada.ola' | t: { nome: session.displayName() }">
+          <nx-panel class="mt-6" [titulo]="'entrada.codigoTitulo' | t">
             <form class="grid gap-4" (ngSubmit)="join()">
               <nx-field [rotulo]="'entrada.codigo' | t" para="entrada-codigo" [erro]="lookupError()">
                 <input id="entrada-codigo" name="codigo" class="nx-input nx-code text-2xl uppercase" placeholder="XXXX-XXXX"

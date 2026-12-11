@@ -35,7 +35,7 @@ import { CampaignForm } from './campaign-form';
     </div>
 
     @if (creating()) {
-      <nx-panel class="nx-fade-in mt-6" [titulo]="'campanhas.nova' | t" [sobrelinha]="'campanhas.novaSobrelinha' | t">
+      <nx-panel class="nx-fade-in mt-6" [titulo]="'campanhas.nova' | t">
         <nx-campaign-form [rotuloEnviar]="'campanhas.criar' | t" [ocupado]="busy()" (salvar)="create($event)">
           <button nxButton variante="fantasma" type="button" (click)="creating.set(false)">{{ 'comum.cancelar' | t }}</button>
         </nx-campaign-form>
