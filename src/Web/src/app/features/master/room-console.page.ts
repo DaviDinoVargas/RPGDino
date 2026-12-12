@@ -40,7 +40,7 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
 
       <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="nx-eyebrow flex items-center gap-3">
+          <p class="nx-sc flex items-center gap-3">
             {{ 'sala.console' | t }}
             <nx-connection-indicator [estado]="channel?.state() ?? 'desconectado'" [latencia]="channel?.latencyMs() ?? null" />
           </p>
@@ -67,7 +67,7 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
       <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_24rem]">
         <div class="grid content-start gap-6">
           @if (pending().length > 0) {
-            <nx-panel class="border-accent/50" [titulo]="'sala.pedidosTitulo' | t" [sobrelinha]="'sala.pedidos' | t: { n: pending().length }">
+            <nx-panel class="border-accent/50" [titulo]="'sala.pedidosTitulo' | t">
               <ul class="divide-y divide-line" aria-live="polite">
                 @for (p of pending(); track p.id) {
                   <li class="flex flex-wrap items-center gap-3 py-3">
@@ -87,7 +87,7 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
             </nx-panel>
           }
 
-          <nx-panel [titulo]="'sala.participantes' | t" [sobrelinha]="'sala.jogadores' | t: { n: approvedPlayers(), max: r.maxPlayers }">
+          <nx-panel [titulo]="'sala.participantes' | t">
             <ul class="divide-y divide-line">
               @for (p of approved(); track p.id) {
                 <li class="py-3">
@@ -147,7 +147,7 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
             </ul>
 
             @if (removed().length > 0) {
-              <h3 class="nx-eyebrow mb-2 mt-6">{{ 'sala.removidos' | t }}</h3>
+              <h3 class="nx-sc mb-2 mt-6">{{ 'sala.removidos' | t }}</h3>
               <ul class="divide-y divide-line">
                 @for (p of removed(); track p.id) {
                   <li class="flex items-center gap-3 py-2">
@@ -180,9 +180,9 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
           </nx-panel>
         </div>
 
-        <nx-panel class="self-start xl:sticky xl:top-24" [titulo]="'convite.titulo' | t" [sobrelinha]="'convite.sobrelinha' | t">
+        <nx-panel class="self-start xl:sticky xl:top-24" [titulo]="'convite.titulo' | t">
           <div class="rounded-lg border border-line bg-surface-2 p-4 text-center">
-            <p class="nx-eyebrow">{{ 'convite.codigo' | t }}</p>
+            <p class="nx-sc">{{ 'convite.codigo' | t }}</p>
             <p class="nx-code mt-1 text-3xl text-accent" aria-live="polite">{{ r.accessCode }}</p>
             <div class="mt-3 flex justify-center gap-2">
               <button nxButton tamanho="sm" type="button" (click)="copy(r.accessCode)"><svg lucideCopy [size]="14" aria-hidden="true"></svg>{{ 'comum.copiar' | t }}</button>

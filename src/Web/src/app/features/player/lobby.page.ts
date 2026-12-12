@@ -51,7 +51,7 @@ type LobbyPhase = 'carregando' | 'aguardando' | 'na-sala' | 'sem-acesso';
         @if (state(); as s) {
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="nx-eyebrow">{{ s.campaignName }}</p>
+              <p class="nx-sc">{{ s.campaignName }}</p>
               <h1 class="nx-title mt-1 flex flex-wrap items-center gap-3 text-4xl">
                 {{ s.roomName }}
                 <nx-badge [tom]="roomStatus[s.status].tone" class="font-sans">{{ roomStatus[s.status].key | t }}</nx-badge>
@@ -65,7 +65,7 @@ type LobbyPhase = 'carregando' | 'aguardando' | 'na-sala' | 'sem-acesso';
           }
 
           <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
-            <nx-panel [titulo]="'sala.quemEstaAqui' | t" [sobrelinha]="'sala.online' | t: { n: onlineCount() }">
+            <nx-panel [titulo]="'sala.quemEstaAqui' | t">
               @if (s.members.length === 0) {
                 <p class="text-sm text-muted">{{ 'sala.participantesOcultos' | t }}</p>
               } @else {
@@ -90,7 +90,7 @@ type LobbyPhase = 'carregando' | 'aguardando' | 'na-sala' | 'sem-acesso';
               }
             </nx-panel>
 
-            <nx-panel [titulo]="'sala.suasPermissoes' | t" [sobrelinha]="role[s.me.role] | t">
+            <nx-panel [titulo]="'sala.suasPermissoes' | t">
               <ul class="space-y-1.5 text-sm">
                 @for (p of s.me.permissions; track p) {
                   <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true"></span>{{ i18n.t('permissao.' + p) }}</li>

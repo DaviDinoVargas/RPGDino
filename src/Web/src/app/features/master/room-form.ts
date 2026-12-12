@@ -27,7 +27,7 @@ import { NxSwitch } from '../../ui/switch';
         </nx-field>
       }
       <fieldset class="grid gap-4 rounded-lg border border-line p-4">
-        <legend class="nx-eyebrow px-1">{{ 'sala.acesso' | t }}</legend>
+        <legend class="nx-sc px-1">{{ 'sala.acesso' | t }}</legend>
         <nx-switch id="sala-publica" [rotulo]="'sala.publica' | t" [descricao]="'sala.publicaDica' | t" [(ligado)]="isPublic" />
         <nx-switch id="sala-aprovacao" [rotulo]="'sala.aprovacao' | t" [descricao]="'sala.aprovacaoDica' | t" [(ligado)]="requireApproval" />
         <nx-switch id="sala-espectadores" [rotulo]="'sala.espectadores' | t" [descricao]="'sala.espectadoresDica' | t" [(ligado)]="allowSpectators" />

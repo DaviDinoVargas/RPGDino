@@ -17,7 +17,7 @@ import { NxSwitch } from '../../ui/switch';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, NxPanel, NxField, NxSwitch, NxButton, NxBadge, TranslatePipe, LucideNetwork, LucideTriangleAlert],
   template: `
-    <p class="nx-eyebrow">{{ 'config.sobrelinha' | t }}</p>
+    <p class="nx-sc">{{ 'config.sobrelinha' | t }}</p>
     <h1 class="nx-title mt-1 text-4xl">{{ 'config.titulo' | t }}</h1>
 
     @if (view(); as v) {
@@ -28,7 +28,7 @@ import { NxSwitch } from '../../ui/switch';
         </p>
       }
       <div class="mt-6 grid gap-6 lg:grid-cols-2">
-        <nx-panel [titulo]="'config.servidor' | t" [sobrelinha]="'config.servidorSobrelinha' | t">
+        <nx-panel [titulo]="'config.servidor' | t">
           <form class="grid gap-4" (ngSubmit)="save()">
             <nx-field [rotulo]="'config.porta' | t" para="config-porta" [dica]="'config.portaDica' | t">
               <input id="config-porta" name="porta" type="number" min="1024" max="65535" class="nx-input" [(ngModel)]="form.port" />
@@ -54,7 +54,7 @@ import { NxSwitch } from '../../ui/switch';
           </form>
         </nx-panel>
 
-        <nx-panel [titulo]="'config.rede' | t" [sobrelinha]="'config.redeSobrelinha' | t">
+        <nx-panel [titulo]="'config.rede' | t">
           @if (addresses().length === 0) {
             <p class="text-sm text-muted">{{ 'config.semEnderecos' | t }}</p>
           } @else {

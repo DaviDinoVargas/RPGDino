@@ -39,7 +39,7 @@ import { ROOM_STATUS } from './status-labels';
           </label>
         </div>
         <div class="relative -mt-16 px-6 pb-6">
-          <p class="nx-eyebrow">{{ d.campaign.gameSystem || ('campanha.semSistema' | t) }}@if (d.campaign.setting) { · {{ d.campaign.setting }} }</p>
+          <p class="nx-sc">{{ d.campaign.gameSystem || ('campanha.semSistema' | t) }}@if (d.campaign.setting) { · {{ d.campaign.setting }} }</p>
           <div class="mt-1 flex flex-wrap items-end justify-between gap-4">
             <h1 class="nx-title text-4xl sm:text-5xl">{{ d.campaign.name }}</h1>
             <button nxButton variante="secundario" type="button" (click)="editing.set(!editing())" [attr.aria-expanded]="editing()">
@@ -61,7 +61,7 @@ import { ROOM_STATUS } from './status-labels';
       }
 
       <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
-        <nx-panel [titulo]="'campanha.salas' | t" [sobrelinha]="'campanha.salasSobrelinha' | t">
+        <nx-panel [titulo]="'campanha.salas' | t">
           <button acoes nxButton variante="primario" tamanho="sm" type="button" (click)="creatingRoom.set(!creatingRoom())"
             [disabled]="d.campaign.status === 'Archived'" [attr.aria-expanded]="creatingRoom()">
             <svg lucidePlus [size]="16" aria-hidden="true"></svg> {{ 'sala.nova' | t }}

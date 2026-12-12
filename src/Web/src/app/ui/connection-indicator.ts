@@ -2,18 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { I18n } from '../core/i18n/i18n.service';
 import { ConnectionState } from '../core/realtime/realtime-channel';
 
-/** Indicador de conexão em tempo real com latência. */
+/** Estado da conexão em tempo real, com latência quando conectado. */
 @Component({
   selector: 'nx-connection-indicator',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'inline-flex items-center gap-2 text-xs text-muted', role: 'status', 'aria-live': 'polite' },
+  host: { class: 'inline-flex items-center gap-1.5 text-sm text-muted', role: 'status', 'aria-live': 'polite' },
   template: `
-    <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
-      @if (estado() === 'conectado') {
-        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-40"></span>
-      }
-      <span class="relative inline-flex h-2.5 w-2.5 rounded-full" [class]="dot()"></span>
-    </span>
+    <span class="inline-block h-2 w-2 rounded-[1px]" [class]="dot()" aria-hidden="true"></span>
     <span>{{ label() }}</span>
   `,
 })
@@ -29,6 +24,6 @@ export class NxConnectionIndicator {
   protected readonly label = computed(() => {
     const state = this.i18n.t(`conexao.${this.estado()}`);
     const latency = this.latencia();
-    return this.estado() === 'conectado' && latency !== null ? `${state} · ${latency} ms` : state;
+    return this.estado() === 'conectado' && latency !== null ? `${state}, ${latency} ms` : state;
   });
 }
