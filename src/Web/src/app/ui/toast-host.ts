@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LucideX } from '@lucide/angular';
-import { ToastService } from '../core/feedback/toast.service';
+import { ToastKind, ToastService } from '../core/feedback/toast.service';
 import { TranslatePipe } from '../core/i18n/i18n.service';
 
-const EDGE = { sucesso: 'border-l-success', erro: 'border-l-danger', info: 'border-l-secondary' } as const;
+const EDGE: Record<ToastKind, string> = { sucesso: 'border-l-success', erro: 'border-l-danger', info: 'border-l-secondary' };
 
 @Component({
   selector: 'nx-toast-host',
@@ -14,7 +14,7 @@ const EDGE = { sucesso: 'border-l-success', erro: 'border-l-danger', info: 'bord
     <div aria-live="polite" class="flex flex-col gap-2">
       @for (toast of toasts.toasts(); track toast.id) {
         <div class="nx-fade-in pointer-events-auto flex items-start gap-2 rounded-[3px] border border-l-[3px] border-line bg-raised py-2.5 pl-3 pr-2 text-[0.95rem] shadow-[0_8px_20px_-12px_rgb(0_0_0/0.8)]"
-          [class]="edge[toast.kind] ?? edge.info" [attr.role]="toast.kind === 'erro' ? 'alert' : 'status'">
+          [class]="edge[toast.kind]" [attr.role]="toast.kind === 'erro' ? 'alert' : 'status'">
           <p class="min-w-0 flex-1">{{ toast.message }}</p>
           <button type="button" class="p-0.5 text-muted hover:text-ink" (click)="toasts.dismiss(toast.id)" [attr.aria-label]="'comum.fechar' | t">
             <svg lucideX [size]="15"></svg>
@@ -26,5 +26,5 @@ const EDGE = { sucesso: 'border-l-success', erro: 'border-l-danger', info: 'bord
 })
 export class NxToastHost {
   protected readonly toasts = inject(ToastService);
-  protected readonly edge: Record<string, string> = EDGE;
+  protected readonly edge = EDGE;
 }
