@@ -24,8 +24,28 @@ export class I18n {
     return text;
   }
 
+  /**
+   * Contagem com plural: usa "<chave>.zero" e "<chave>.um" quando existirem
+   * e cai em "<chave>" (com {n}) nos demais casos.
+   */
+  count(key: string, n: number): string {
+    const variant = n === 0 ? `${key}.zero` : n === 1 ? `${key}.um` : null;
+    const chosen = variant && variant in PT_BR ? variant : key;
+    return this.t(chosen, { n });
+  }
+
   date(value: string | Date, style: 'short' | 'medium' = 'short'): string {
     return new Intl.DateTimeFormat(this.language(), { dateStyle: style, timeStyle: 'short' }).format(new Date(value));
+  }
+
+  /** "24 de dez." / "Dec 24": para listas, sem hora. */
+  day(value: string | Date): string {
+    return new Intl.DateTimeFormat(this.language(), { day: 'numeric', month: 'short' }).format(new Date(value));
+  }
+
+  /** Só a hora, para registros do dia. */
+  time(value: string | Date): string {
+    return new Intl.DateTimeFormat(this.language(), { hour: '2-digit', minute: '2-digit' }).format(new Date(value));
   }
 }
 
