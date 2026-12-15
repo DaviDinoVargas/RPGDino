@@ -43,6 +43,15 @@ export class I18n {
     return new Intl.DateTimeFormat(this.language(), { day: 'numeric', month: 'short' }).format(new Date(value));
   }
 
+  /** Carimbo de registro: hora se for hoje, dia/mês nos outros casos. */
+  stamp(value: string | Date): string {
+    const date = new Date(value);
+    if (date.toDateString() === new Date().toDateString()) {
+      return this.time(date);
+    }
+    return new Intl.DateTimeFormat(this.language(), { day: '2-digit', month: '2-digit' }).format(date);
+  }
+
   /** Só a hora, para registros do dia. */
   time(value: string | Date): string {
     return new Intl.DateTimeFormat(this.language(), { hour: '2-digit', minute: '2-digit' }).format(new Date(value));
