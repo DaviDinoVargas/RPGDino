@@ -313,7 +313,7 @@ body::before {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--nx-surface);
+    background: var(--nx-bg);
     border: 1px solid var(--nx-line-strong);
   }
 
