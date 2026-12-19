@@ -289,6 +289,7 @@ export const PT_BR = {
   'prefs.tema.pergaminho': 'Pergaminho',
   'prefs.tema.contraste': 'Alto contraste',
   'prefs.tamanhoTexto': 'Tamanho do texto ({pct}%)',
+  'prefs.movimento': 'Movimento',
   'prefs.reduzirMovimento': 'Reduzir movimento',
   'prefs.reduzirMovimentoDica': 'Desativa animações e transições.',
   'prefs.idioma': 'Idioma',

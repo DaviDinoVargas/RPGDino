@@ -291,6 +291,7 @@ export const EN: Record<TranslationKey, string> = {
   'prefs.tema.pergaminho': 'Parchment',
   'prefs.tema.contraste': 'High contrast',
   'prefs.tamanhoTexto': 'Text size ({pct}%)',
+  'prefs.movimento': 'Motion',
   'prefs.reduzirMovimento': 'Reduce motion',
   'prefs.reduzirMovimentoDica': 'Turns off animations and transitions.',
   'prefs.idioma': 'Language',
