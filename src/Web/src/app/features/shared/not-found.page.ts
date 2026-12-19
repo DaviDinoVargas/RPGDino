@@ -1,19 +1,20 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideCompass } from '@lucide/angular';
 import { TranslatePipe } from '../../core/i18n/i18n.service';
 import { NxButton } from '../../ui/button';
-import { NxEmptyState } from '../../ui/empty-state';
+
 
 @Component({
   selector: 'nx-not-found-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NxEmptyState, NxButton, TranslatePipe, LucideCompass],
+  imports: [RouterLink, NxButton, TranslatePipe],
   template: `
-    <nx-empty-state [titulo]="'naoEncontrado.titulo' | t" [descricao]="'naoEncontrado.descricao' | t">
-      <svg icone lucideCompass [size]="36" [strokeWidth]="1.25"></svg>
-      <a nxButton variante="primario" routerLink="/">{{ 'naoEncontrado.voltar' | t }}</a>
-    </nx-empty-state>
+    <section class="mx-auto max-w-md py-16 text-center">
+      <p class="nx-code text-6xl text-line-strong" aria-hidden="true">404</p>
+      <h1 class="nx-title mt-4 text-4xl">{{ 'naoEncontrado.titulo' | t }}</h1>
+      <p class="mt-3 text-muted">{{ 'naoEncontrado.descricao' | t }}</p>
+      <a nxButton variante="primario" class="mt-7" routerLink="/">{{ 'naoEncontrado.voltar' | t }}</a>
+    </section>
   `,
 })
 export class NotFoundPage {}
