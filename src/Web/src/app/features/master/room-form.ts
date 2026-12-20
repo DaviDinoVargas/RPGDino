@@ -26,8 +26,8 @@ import { NxSwitch } from '../../ui/switch';
           <input id="sala-senha" name="senha" type="password" class="nx-input" [(ngModel)]="password" maxlength="128" autocomplete="new-password" />
         </nx-field>
       }
-      <fieldset class="grid gap-4 rounded-lg border border-line p-4">
-        <legend class="nx-sc px-1">{{ 'sala.acesso' | t }}</legend>
+      <fieldset class="grid gap-4 border-t border-line pt-3">
+        <legend class="nx-sc pr-2">{{ 'sala.acesso' | t }}</legend>
         <nx-switch id="sala-publica" [rotulo]="'sala.publica' | t" [descricao]="'sala.publicaDica' | t" [(ligado)]="isPublic" />
         <nx-switch id="sala-aprovacao" [rotulo]="'sala.aprovacao' | t" [descricao]="'sala.aprovacaoDica' | t" [(ligado)]="requireApproval" />
         <nx-switch id="sala-espectadores" [rotulo]="'sala.espectadores' | t" [descricao]="'sala.espectadoresDica' | t" [(ligado)]="allowSpectators" />

@@ -15,7 +15,7 @@ import { NxSwitch } from '../../ui/switch';
   imports: [FormsModule, NxPageHeader, NxSettingRow, NxSwitch, NxButton, TranslatePipe],
   template: `
     <nx-page-header [titulo]="'prefs.titulo' | t">
-      <span class="text-sm text-muted">{{ 'prefs.sobrelinha' | t }}</span>
+      <span class="text-sm text-muted">{{ 'prefs.escopo' | t }}</span>
     </nx-page-header>
 
     <div class="mt-8 max-w-3xl">

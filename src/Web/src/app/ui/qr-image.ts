@@ -7,7 +7,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 @Component({
   selector: 'nx-qr-image',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<img [src]="src()" [alt]="alt()" class="h-full w-full rounded-md" />`,
+  template: `<img [src]="src()" [alt]="alt()" class="h-full w-full" />`,
 })
 export class NxQrImage {
   readonly svg = input.required<string>();
