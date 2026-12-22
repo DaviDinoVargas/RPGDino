@@ -7,14 +7,17 @@
     <link rel="stylesheet" href="splash.css" />
   </head>
   <body>
-    <main class="card" aria-live="polite">
-      <img class="logo" src="logo.svg" alt="" width="72" height="72" />
+    <main aria-live="polite">
+      <img class="logo" src="logo.svg" alt="" width="64" height="64" />
       <h1>Nexus Tabletop</h1>
-      <p id="status" class="status"><span class="spinner" aria-hidden="true"></span>Preparando a mesa…</p>
+      <div id="status" class="status">
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <p>Preparando a mesa</p>
+      </div>
       <section id="erro" class="erro" hidden>
-        <h2>Não foi possível abrir a mesa</h2>
+        <h2>A mesa não abriu</h2>
         <pre id="mensagem"></pre>
-        <p class="dica">Feche e abra o aplicativo novamente. Os registros ficam em <code>%LOCALAPPDATA%\NexusTabletop\Logs</code>.</p>
+        <p class="dica">Feche e abra o aplicativo de novo. Os registros ficam em <code>%LOCALAPPDATA%\NexusTabletop\Logs</code>.</p>
       </section>
     </main>
     <script src="splash.js"></script>
