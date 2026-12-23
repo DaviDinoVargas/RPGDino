@@ -2,7 +2,7 @@
 
 Mesa virtual para RPG de mesa, **local-first** e independente de sistema. O mestre instala o aplicativo no próprio computador, que passa a hospedar a mesa; os jogadores entram pelo navegador, sem instalar nada e sem criar conta. Nenhum serviço pago ou nuvem obrigatória.
 
-> **Versão 0.1.0 — Fase 1 (Fundação).** Campanhas, salas, convites, entrada de jogadores em tempo real, permissões e aplicativo desktop. Mapas, fichas e combate chegam nas próximas fases — veja o [roadmap](docs/roadmap.md).
+> **Versão 0.1.0, Fase 1 (Fundação).** Campanhas, salas, convites, entrada de jogadores em tempo real, permissões e aplicativo desktop. Mapas, fichas e combate chegam nas próximas fases; veja o [roadmap](docs/roadmap.md).
 
 ## O que já funciona
 

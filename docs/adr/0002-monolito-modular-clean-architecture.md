@@ -1,4 +1,4 @@
-# ADR 0002 — Monólito modular com Clean Architecture em .NET
+# ADR 0002: Monólito modular com Clean Architecture em .NET
 
 **Status:** aceito · **Data:** 2026-12-04
 

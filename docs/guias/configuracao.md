@@ -27,8 +27,8 @@ Usadas pelo aplicativo desktop e úteis em desenvolvimento:
 | Opção | Variável de ambiente | Descrição |
 | --- | --- | --- |
 | `--data-dir <pasta>` | `NEXUS_DATA_DIR` | Pasta de dados. |
-| `--web-root <pasta>` | — | Pasta com o cliente web compilado. |
-| `--port <n>` | — | Porta (sobrepõe `host.json`). |
-| `--parent-pid <pid>` | — | Encerra o servidor quando o processo indicado terminar. |
+| `--web-root <pasta>` | - | Pasta com o cliente web compilado. |
+| `--port <n>` | - | Porta (sobrepõe `host.json`). |
+| `--parent-pid <pid>` | - | Encerra o servidor quando o processo indicado terminar. |
 
 Logs: `%LOCALAPPDATA%\NexusTabletop\Logs\nexus-AAAAMMDD.log` (14 dias).

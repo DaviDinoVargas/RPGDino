@@ -1,4 +1,4 @@
-# ADR 0005 — Identidade de jogador sem cadastro e sessão do mestre por loopback
+# ADR 0005: Identidade de jogador sem cadastro e sessão do mestre por loopback
 
 **Status:** aceito · **Data:** 2026-12-04
 
