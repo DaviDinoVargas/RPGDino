@@ -32,6 +32,7 @@ export const PT_BR = {
   'campanhas.mostrarArquivadas': 'Arquivadas',
   'campanhas.vazioDescricao': 'Cada campanha guarda as próprias salas, jogadores e histórico. Comece pela primeira.',
   'campanhas.arquivada': 'Arquivada',
+  'campanhas.alterada': 'Alterada em {quando}',
   'campanhas.salas': '{n} salas',
   'campanhas.salas.um': '1 sala',
   'campanhas.salas.zero': 'Nenhuma sala',

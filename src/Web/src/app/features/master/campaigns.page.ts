@@ -67,11 +67,12 @@ import { CampaignForm } from './campaign-form';
                   @if (c.hasCover) {
                     <p class="nx-title truncate text-lg">{{ c.name }}</p>
                   }
-                  <p class="text-sm text-muted">
-                    @if (c.status === 'Archived') {
-                      <nx-badge tom="alerta" class="mr-1">{{ 'campanhas.arquivada' | t }}</nx-badge>
-                    }
-                    {{ i18n.count('campanhas.salas', c.roomCount) }}, {{ i18n.day(c.updatedAt) }}
+                  @if (c.status === 'Archived') {
+                    <nx-badge tom="alerta" class="mb-1">{{ 'campanhas.arquivada' | t }}</nx-badge>
+                  }
+                  <p class="text-sm leading-snug text-muted">
+                    <span class="block">{{ i18n.count('campanhas.salas', c.roomCount) }}</span>
+                    <span class="block" [title]="i18n.date(c.updatedAt)">{{ 'campanhas.alterada' | t: { quando: i18n.day(c.updatedAt) } }}</span>
                   </p>
                 </div>
                 <span class="-mr-1.5 flex opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">

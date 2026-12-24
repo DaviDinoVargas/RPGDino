@@ -34,6 +34,7 @@ export const EN: Record<TranslationKey, string> = {
   'campanhas.mostrarArquivadas': 'Archived',
   'campanhas.vazioDescricao': 'Each campaign keeps its own rooms, players and history. Start with the first one.',
   'campanhas.arquivada': 'Archived',
+  'campanhas.alterada': 'Edited {quando}',
   'campanhas.salas': '{n} rooms',
   'campanhas.salas.um': '1 room',
   'campanhas.salas.zero': 'No rooms',
