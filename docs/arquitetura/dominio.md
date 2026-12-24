@@ -59,9 +59,9 @@ classDiagram
 
 ## Agregados e invariantes
 
-**Campaign** — nome obrigatório (até 120 caracteres); campanha arquivada não é editada nem recebe salas novas; duplicar copia os detalhes, nunca as salas nem os participantes.
+**Campaign**: nome obrigatório (até 120 caracteres); campanha arquivada não é editada nem recebe salas novas; duplicar copia os detalhes, nunca as salas nem os participantes.
 
-**Room** — a raiz que protege tudo que envolve acesso:
+**Room**: a raiz que protege tudo que envolve acesso:
 
 - Código de 8 caracteres sem ambiguidades visuais (alfabeto `ABCDEFGHJKMNPQRSTUVWXYZ23456789`), exibido como `XXXX-XXXX`, único no servidor.
 - Limite de jogadores conta apenas aprovados com papel `Player`; espectadores não ocupam vaga. Não é possível reduzir o limite abaixo do número de aprovados.
@@ -70,9 +70,9 @@ classDiagram
 - Expulsar, bloquear e gerar novo código incrementam a **geração de acesso**, invalidando tokens de sala já emitidos.
 - Pedido de alguém bloqueado é recusado na hora.
 
-**Participant** — permissões efetivas = padrão do papel + sobrescritas individuais, com **negar vencendo permitir**. Só permissões do catálogo atribuível podem ser sobrescritas; `campanha.gerenciar` e `sala.gerenciar` são do mestre.
+**Participant**: permissões efetivas = padrão do papel + sobrescritas individuais, com **negar vencendo permitir**. Só permissões do catálogo atribuível podem ser sobrescritas; `campanha.gerenciar` e `sala.gerenciar` são do mestre.
 
-**PlayerIdentity** — identidade persistente sem cadastro: um segredo aleatório guardado no navegador (hash PBKDF2 no servidor). A identidade do anfitrião não pode ser revogada.
+**PlayerIdentity**: identidade persistente sem cadastro: um segredo aleatório guardado no navegador (hash PBKDF2 no servidor). A identidade do anfitrião não pode ser revogada.
 
 ## Catálogo de permissões
 

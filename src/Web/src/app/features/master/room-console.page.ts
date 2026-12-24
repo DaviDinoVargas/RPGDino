@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, injec
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {
-  LucideArrowLeft, LucideBan, LucideCheck, LucideCopy, LucideKeyRound, LucidePause, LucidePlay,
-  LucideRefreshCw, LucideShieldCheck, LucideSquare, LucideUserMinus, LucideUserRoundCheck, LucideX,
+  LucideArrowLeft, LucideBan, LucideCheck, LucideChevronDown, LucideCopy, LucideKeyRound, LucidePause, LucidePlay,
+  LucideRefreshCw, LucideUserMinus,
 } from '@lucide/angular';
 import { Api, ApiError } from '../../core/api/api.service';
 import { ASSIGNABLE_PERMISSIONS, CreateRoom, ParticipantAdmin, RoomAdmin, RoomInvite } from '../../core/api/models';
@@ -17,7 +17,7 @@ import { NxButton } from '../../ui/button';
 import { Confirm } from '../../ui/confirm-dialog';
 import { NxConnectionIndicator } from '../../ui/connection-indicator';
 import { NxField } from '../../ui/field';
-import { NxPanel } from '../../ui/panel';
+import { NxPageHeader } from '../../ui/page-header';
 import { NxQrImage } from '../../ui/qr-image';
 import { RoomForm } from './room-form';
 import { PARTICIPANT_STATUS, ROLE, ROOM_STATUS } from './status-labels';
@@ -28,77 +28,74 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
   selector: 'nx-room-console-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink, FormsModule, NxPanel, NxButton, NxBadge, NxField, NxQrImage, NxConnectionIndicator, RoomForm, TranslatePipe,
-    LucideArrowLeft, LucideCopy, LucideRefreshCw, LucidePause, LucidePlay, LucideSquare, LucideCheck, LucideX,
-    LucideUserMinus, LucideBan, LucideUserRoundCheck, LucideKeyRound, LucideShieldCheck,
+    RouterLink, FormsModule, NxPageHeader, NxButton, NxBadge, NxField, NxQrImage, NxConnectionIndicator, RoomForm, TranslatePipe,
+    LucideArrowLeft, LucideCopy, LucideRefreshCw, LucidePause, LucidePlay, LucideCheck, LucideChevronDown,
+    LucideUserMinus, LucideBan, LucideKeyRound,
   ],
   template: `
     @if (room(); as r) {
-      <a [routerLink]="['/mestre/campanhas', r.campaignId]" class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
-        <svg lucideArrowLeft [size]="16" aria-hidden="true"></svg> {{ 'sala.voltarCampanha' | t }}
+      <a [routerLink]="['/mestre/campanhas', r.campaignId]" class="inline-flex items-center gap-1 text-sm text-muted hover:text-accent">
+        <svg lucideArrowLeft [size]="15" aria-hidden="true"></svg> {{ 'sala.voltarCampanha' | t }}
       </a>
 
-      <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="nx-eyebrow flex items-center gap-3">
-            {{ 'sala.console' | t }}
-            <nx-connection-indicator [estado]="channel?.state() ?? 'desconectado'" [latencia]="channel?.latencyMs() ?? null" />
-          </p>
-          <h1 class="nx-title mt-1 flex flex-wrap items-center gap-3 text-4xl">
-            {{ r.name }}
-            <nx-badge [tom]="roomStatus[r.status].tone" class="font-sans">{{ roomStatus[r.status].key | t }}</nx-badge>
-          </h1>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          @if (r.status === 'Open') {
-            <button nxButton type="button" (click)="roomCommand('pausar')"><svg lucidePause [size]="16" aria-hidden="true"></svg>{{ 'sala.pausar' | t }}</button>
-          }
-          @if (r.status === 'Paused') {
-            <button nxButton variante="primario" type="button" (click)="roomCommand('retomar')"><svg lucidePlay [size]="16" aria-hidden="true"></svg>{{ 'sala.retomar' | t }}</button>
-          }
-          @if (r.status === 'Closed') {
-            <button nxButton variante="primario" type="button" (click)="roomCommand('retomar')"><svg lucidePlay [size]="16" aria-hidden="true"></svg>{{ 'sala.reabrir' | t }}</button>
-          } @else {
-            <button nxButton variante="perigo" type="button" (click)="closeRoom()"><svg lucideSquare [size]="14" aria-hidden="true"></svg>{{ 'sala.encerrar' | t }}</button>
-          }
-        </div>
-      </div>
+      <nx-page-header class="mt-4" [titulo]="r.name">
+        <p contexto class="mb-3 flex flex-wrap items-center gap-3">
+          <nx-badge [tom]="roomStatus[r.status].tone">{{ roomStatus[r.status].key | t }}</nx-badge>
+          <nx-connection-indicator [estado]="channel?.state() ?? 'desconectado'" [latencia]="channel?.latencyMs() ?? null" />
+        </p>
+        @if (r.status === 'Open') {
+          <button nxButton type="button" (click)="roomCommand('pausar')"><svg lucidePause [size]="15" aria-hidden="true"></svg>{{ 'sala.pausar' | t }}</button>
+        }
+        @if (r.status === 'Paused') {
+          <button nxButton variante="primario" type="button" (click)="roomCommand('retomar')"><svg lucidePlay [size]="15" aria-hidden="true"></svg>{{ 'sala.retomar' | t }}</button>
+        }
+        @if (r.status === 'Closed') {
+          <button nxButton variante="primario" type="button" (click)="roomCommand('retomar')"><svg lucidePlay [size]="15" aria-hidden="true"></svg>{{ 'sala.reabrir' | t }}</button>
+        } @else {
+          <button nxButton variante="perigo" type="button" (click)="closeRoom()">{{ 'sala.encerrar' | t }}</button>
+        }
+      </nx-page-header>
 
-      <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_24rem]">
-        <div class="grid content-start gap-6">
+      <div class="mt-8 grid gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,1fr)_21rem]">
+        <div class="min-w-0">
           @if (pending().length > 0) {
-            <nx-panel class="border-accent/50" [titulo]="'sala.pedidosTitulo' | t" [sobrelinha]="'sala.pedidos' | t: { n: pending().length }">
-              <ul class="divide-y divide-line" aria-live="polite">
+            <section class="mb-10 rounded-[3px] border border-l-[3px] border-accent/40 border-l-accent bg-surface px-5 py-4" aria-live="polite">
+              <h2 class="nx-title text-xl">{{ 'sala.pedidosTitulo' | t }}</h2>
+              <ul class="mt-2">
                 @for (p of pending(); track p.id) {
-                  <li class="flex flex-wrap items-center gap-3 py-3">
+                  <li class="flex flex-wrap items-center gap-3 border-t border-line py-3 first:border-t-0">
                     <div class="min-w-0 flex-1">
-                      <p class="font-medium">{{ p.displayName }}</p>
-                      <p class="text-xs text-muted">{{ role[p.role] | t }} · {{ i18n.date(p.requestedAt) }}</p>
+                      <p class="text-[1.05rem] font-medium">{{ p.displayName }}</p>
+                      <p class="text-sm text-muted">{{ role[p.role] | t }}, <span class="nx-num">{{ i18n.stamp(p.requestedAt) }}</span></p>
                     </div>
                     <button nxButton variante="primario" tamanho="sm" type="button" (click)="participant(p, 'aprovar')">
                       <svg lucideCheck [size]="15" aria-hidden="true"></svg>{{ 'participante.aprovar' | t }}
                     </button>
                     <button nxButton variante="fantasma" tamanho="sm" type="button" (click)="participant(p, 'rejeitar')">
-                      <svg lucideX [size]="15" aria-hidden="true"></svg>{{ 'participante.rejeitar' | t }}
+                      {{ 'participante.rejeitar' | t }}
                     </button>
                   </li>
                 }
               </ul>
-            </nx-panel>
+            </section>
           }
 
-          <nx-panel [titulo]="'sala.participantes' | t" [sobrelinha]="'sala.jogadores' | t: { n: approvedPlayers(), max: r.maxPlayers }">
-            <ul class="divide-y divide-line">
+          <section aria-labelledby="participantes-titulo">
+            <div class="flex items-baseline gap-4">
+              <h2 id="participantes-titulo" class="nx-title nx-rule-head flex-1 text-2xl">{{ 'sala.participantes' | t }}</h2>
+              <span class="text-sm text-muted">{{ 'sala.jogadores' | t: { n: approvedPlayers(), max: r.maxPlayers } }}</span>
+            </div>
+            <ul class="mt-2">
               @for (p of approved(); track p.id) {
-                <li class="py-3">
+                <li class="border-b border-line py-3 last:border-b-0">
                   <div class="flex flex-wrap items-center gap-3">
-                    <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-2 text-sm font-semibold" aria-hidden="true">
+                    <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] bg-surface-2 font-display text-lg" aria-hidden="true">
                       {{ p.displayName.charAt(0).toUpperCase() }}
-                      <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface" [class]="p.online ? 'bg-success' : 'bg-line-strong'"></span>
+                      <span class="absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-[1px] ring-2 ring-bg" [class]="p.online ? 'bg-success' : 'bg-line-strong'"></span>
                     </span>
                     <div class="min-w-0 flex-1">
-                      <p class="font-medium">{{ p.displayName }}</p>
-                      <p class="text-xs text-muted">{{ role[p.role] | t }} · {{ (p.online ? 'participante.online' : 'participante.offline') | t }}</p>
+                      <p class="text-[1.05rem] font-medium">{{ p.displayName }}</p>
+                      <p class="text-sm text-muted">{{ role[p.role] | t }}, {{ (p.online ? 'participante.online' : 'participante.offline') | t }}</p>
                     </div>
                     @if (p.role !== 'GameMaster') {
                       <label class="sr-only" [for]="'papel-' + p.id">{{ 'participante.papelRotulo' | t: { nome: p.displayName } }}</label>
@@ -108,7 +105,7 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
                       </select>
                       <button nxButton variante="fantasma" tamanho="sm" type="button" (click)="toggleExpanded(p.id)"
                         [attr.aria-expanded]="expanded() === p.id" [attr.aria-controls]="'permissoes-' + p.id">
-                        <svg lucideShieldCheck [size]="15" aria-hidden="true"></svg>{{ 'participante.permissoes' | t }}
+                        {{ 'participante.permissoes' | t }}
                       </button>
                       <button nxButton variante="fantasma" tamanho="icone" type="button" (click)="participant(p, 'expulsar')"
                         [attr.aria-label]="'participante.expulsarNome' | t: { nome: p.displayName }" [title]="'participante.expulsar' | t">
@@ -119,20 +116,20 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
                         <svg lucideBan [size]="16" class="text-danger"></svg>
                       </button>
                     } @else {
-                      <nx-badge tom="destaque">{{ 'participante.voce' | t }}</nx-badge>
+                      <span class="nx-sc text-xs">{{ 'participante.voce' | t }}</span>
                     }
                   </div>
                   @if (expanded() === p.id) {
-                    <div [id]="'permissoes-' + p.id" class="nx-fade-in mt-3 grid gap-2 rounded-lg border border-line bg-surface-2 p-3 sm:grid-cols-2">
+                    <div [id]="'permissoes-' + p.id" class="nx-fade-in mt-3 grid gap-x-8 gap-y-2.5 border-l-2 border-line-strong py-1 pl-4 sm:ml-12 sm:grid-cols-2">
                       @for (perm of permissions; track perm) {
                         <div class="flex items-center justify-between gap-3">
-                          <label class="text-sm" [for]="'perm-' + p.id + '-' + perm">
+                          <label class="text-[0.95rem]" [for]="'perm-' + p.id + '-' + perm">
                             {{ i18n.t('permissao.' + perm) }}
-                            <span class="block text-xs text-muted">
+                            <span class="block text-xs" [class]="p.effectivePermissions.includes(perm) ? 'text-success' : 'text-muted'">
                               {{ (p.effectivePermissions.includes(perm) ? 'permissao.efetiva.sim' : 'permissao.efetiva.nao') | t }}
                             </span>
                           </label>
-                          <select [id]="'perm-' + p.id + '-' + perm" class="nx-input h-8 w-32 py-0 text-sm"
+                          <select [id]="'perm-' + p.id + '-' + perm" class="nx-input h-8 w-28 py-0 text-sm"
                             [ngModel]="overrideOf(p, perm)" (ngModelChange)="setPermission(p, perm, $event)">
                             <option value="padrao">{{ 'permissao.padrao' | t }}</option>
                             <option value="permitir">{{ 'permissao.permitir' | t }}</option>
@@ -147,77 +144,92 @@ type ParticipantCommand = 'aprovar' | 'rejeitar' | 'expulsar' | 'bloquear' | 'de
             </ul>
 
             @if (removed().length > 0) {
-              <h3 class="nx-eyebrow mb-2 mt-6">{{ 'sala.removidos' | t }}</h3>
-              <ul class="divide-y divide-line">
+              <h3 class="nx-sc mb-1 mt-8">{{ 'sala.removidos' | t }}</h3>
+              <ul>
                 @for (p of removed(); track p.id) {
-                  <li class="flex items-center gap-3 py-2">
-                    <p class="min-w-0 flex-1 text-sm">{{ p.displayName }}</p>
+                  <li class="flex items-center gap-3 border-b border-line py-2 last:border-b-0">
+                    <p class="min-w-0 flex-1 text-muted">{{ p.displayName }}</p>
                     <nx-badge [tom]="participantStatus[p.status].tone">{{ participantStatus[p.status].key | t }}</nx-badge>
                     @if (p.status === 'Blocked') {
                       <button nxButton variante="fantasma" tamanho="sm" type="button" (click)="participant(p, 'desbloquear')">
-                        <svg lucideUserRoundCheck [size]="15" aria-hidden="true"></svg>{{ 'participante.desbloquear' | t }}
+                        {{ 'participante.desbloquear' | t }}
                       </button>
                     }
                   </li>
                 }
               </ul>
             }
-          </nx-panel>
+          </section>
 
-          <nx-panel [titulo]="'sala.configuracoes' | t">
-            <nx-room-form [inicial]="r" [rotuloEnviar]="'comum.salvar' | t" [ocupado]="busy()" (salvar)="saveSettings($event)" />
-            <form class="mt-6 grid gap-3 border-t border-line pt-5 sm:grid-cols-[1fr_auto] sm:items-end" (ngSubmit)="savePassword()">
-              <nx-field [rotulo]="'sala.senha' | t" para="sala-nova-senha" [dica]="(r.hasPassword ? 'sala.senhaAtiva' : 'sala.semSenha') | t">
-                <input id="sala-nova-senha" name="novaSenha" type="password" class="nx-input" [(ngModel)]="newPassword" maxlength="128" autocomplete="new-password" />
-              </nx-field>
-              <div class="flex gap-2">
-                <button nxButton type="submit"><svg lucideKeyRound [size]="15" aria-hidden="true"></svg>{{ 'sala.definirSenha' | t }}</button>
-                @if (r.hasPassword) {
-                  <button nxButton variante="fantasma" type="button" (click)="clearPassword()">{{ 'sala.removerSenha' | t }}</button>
-                }
-              </div>
-            </form>
-          </nx-panel>
+          <details class="group mt-12 border-t border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 [&::-webkit-details-marker]:hidden">
+              <h2 class="nx-title text-xl">{{ 'sala.configuracoes' | t }}</h2>
+              <svg lucideChevronDown [size]="18" class="text-muted transition-transform group-open:rotate-180" aria-hidden="true"></svg>
+            </summary>
+            <div class="pb-4">
+              <nx-room-form [inicial]="r" [rotuloEnviar]="'comum.salvar' | t" [ocupado]="busy()" (salvar)="saveSettings($event)" />
+              <form class="mt-6 grid gap-3 border-t border-line pt-5 sm:grid-cols-[1fr_auto] sm:items-end" (ngSubmit)="savePassword()">
+                <nx-field [rotulo]="'sala.senha' | t" para="sala-nova-senha" [dica]="(r.hasPassword ? 'sala.senhaAtiva' : 'sala.semSenha') | t">
+                  <input id="sala-nova-senha" name="novaSenha" type="password" class="nx-input" [(ngModel)]="newPassword" maxlength="128" autocomplete="new-password" />
+                </nx-field>
+                <div class="flex gap-2">
+                  <button nxButton type="submit"><svg lucideKeyRound [size]="15" aria-hidden="true"></svg>{{ 'sala.definirSenha' | t }}</button>
+                  @if (r.hasPassword) {
+                    <button nxButton variante="fantasma" type="button" (click)="clearPassword()">{{ 'sala.removerSenha' | t }}</button>
+                  }
+                </div>
+              </form>
+            </div>
+          </details>
         </div>
 
-        <nx-panel class="self-start xl:sticky xl:top-24" [titulo]="'convite.titulo' | t" [sobrelinha]="'convite.sobrelinha' | t">
-          <div class="rounded-lg border border-line bg-surface-2 p-4 text-center">
-            <p class="nx-eyebrow">{{ 'convite.codigo' | t }}</p>
-            <p class="nx-code mt-1 text-3xl text-accent" aria-live="polite">{{ r.accessCode }}</p>
-            <div class="mt-3 flex justify-center gap-2">
-              <button nxButton tamanho="sm" type="button" (click)="copy(r.accessCode)"><svg lucideCopy [size]="14" aria-hidden="true"></svg>{{ 'comum.copiar' | t }}</button>
-              <button nxButton variante="fantasma" tamanho="sm" type="button" (click)="regenerate()"><svg lucideRefreshCw [size]="14" aria-hidden="true"></svg>{{ 'convite.regenerar' | t }}</button>
-            </div>
-          </div>
-
-          @if (invite(); as inv) {
-            @if (!inv.listeningOnLan) {
-              <p class="mt-4 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-warning" role="note">{{ 'convite.semRede' | t }}</p>
-            }
-            <div class="mt-4" role="radiogroup" [attr.aria-label]="'convite.enderecos' | t">
-              @for (link of inv.links; track link.url) {
-                <button type="button" role="radio" [attr.aria-checked]="selectedLink() === link.url" (click)="selectedLink.set(link.url)"
-                  class="mb-2 w-full rounded-lg border px-3 py-2 text-left transition-colors"
-                  [class]="selectedLink() === link.url ? 'border-accent bg-accent-soft' : 'border-line hover:border-line-strong'">
-                  <span class="block text-sm font-medium">{{ link.label }}</span>
-                  <span class="block truncate text-xs text-muted">{{ link.url }}</span>
-                </button>
-              }
-            </div>
-            @if (activeLink(); as link) {
-              <div class="mx-auto mt-3 aspect-square w-48">
-                <nx-qr-image [svg]="link.qrSvg" [alt]="'convite.qrAlt' | t: { url: link.url }" />
+        <aside class="self-start xl:sticky xl:top-8" aria-labelledby="convite-titulo">
+          <h2 id="convite-titulo" class="nx-title nx-rule-head text-2xl">{{ 'convite.titulo' | t }}</h2>
+          <div class="nx-canhoto mt-4">
+            <div class="px-5 pb-4 pt-5 text-center">
+              <p class="nx-sc text-xs">{{ 'convite.codigo' | t }}</p>
+              <p class="nx-code mt-1 text-[2.1rem] leading-tight text-accent" aria-live="polite">{{ r.accessCode }}</p>
+              <div class="mt-3 flex justify-center gap-1">
+                <button nxButton tamanho="sm" type="button" (click)="copy(r.accessCode)"><svg lucideCopy [size]="14" aria-hidden="true"></svg>{{ 'comum.copiar' | t }}</button>
+                <button nxButton variante="fantasma" tamanho="sm" type="button" (click)="regenerate()"><svg lucideRefreshCw [size]="14" aria-hidden="true"></svg>{{ 'convite.regenerar' | t }}</button>
               </div>
-              <button nxButton class="mt-3 w-full" type="button" (click)="copy(link.url)">
-                <svg lucideCopy [size]="14" aria-hidden="true"></svg>{{ 'convite.copiarLink' | t }}
-              </button>
-              @if (link.kind === 'local') {
-                <p class="mt-2 text-xs text-muted">{{ 'convite.localDica' | t }}</p>
-              }
+            </div>
+            <div class="nx-canhoto-picote"></div>
+
+            @if (invite(); as inv) {
+              <div class="px-5 pb-5 pt-5">
+                @if (!inv.listeningOnLan) {
+                  <p class="mb-4 border-l-2 border-warning pl-3 text-sm text-warning" role="note">{{ 'convite.semRede' | t }}</p>
+                }
+                <div role="radiogroup" [attr.aria-label]="'convite.enderecos' | t">
+                  @for (link of inv.links; track link.url) {
+                    <button type="button" role="radio" [attr.aria-checked]="selectedLink() === link.url" (click)="selectedLink.set(link.url)"
+                      class="mb-1.5 flex w-full items-start gap-2.5 rounded-[3px] px-2 py-1.5 text-left transition-colors hover:bg-surface">
+                      <span class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-[1px] border" aria-hidden="true"
+                        [class]="selectedLink() === link.url ? 'border-accent bg-accent' : 'border-line-strong'"></span>
+                      <span class="min-w-0">
+                        <span class="block font-medium">{{ link.label }}</span>
+                        <span class="nx-num block truncate text-muted">{{ link.url }}</span>
+                      </span>
+                    </button>
+                  }
+                </div>
+                @if (activeLink(); as link) {
+                  <div class="mx-auto mt-3 aspect-square w-44 rounded-[3px] bg-[#f4ecdc] p-2">
+                    <nx-qr-image [svg]="link.qrSvg" [alt]="'convite.qrAlt' | t: { url: link.url }" />
+                  </div>
+                  <button nxButton class="mt-3 w-full" type="button" (click)="copy(link.url)">
+                    <svg lucideCopy [size]="14" aria-hidden="true"></svg>{{ 'convite.copiarLink' | t }}
+                  </button>
+                  @if (link.kind === 'local') {
+                    <p class="mt-2 text-sm text-muted">{{ 'convite.localDica' | t }}</p>
+                  }
+                }
+                <p class="mt-3 text-sm text-muted">{{ 'convite.remotoDica' | t }}</p>
+              </div>
             }
-            <p class="mt-4 text-xs text-muted">{{ 'convite.remotoDica' | t }}</p>
-          }
-        </nx-panel>
+          </div>
+        </aside>
       </div>
     } @else if (error()) {
       <p class="text-danger" role="alert">{{ error() }}</p>

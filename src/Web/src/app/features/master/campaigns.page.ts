@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { LucideArchive, LucideArchiveRestore, LucideCopy, LucideDoorOpen, LucidePlus, LucideSwords } from '@lucide/angular';
+import { LucideArchive, LucideArchiveRestore, LucideCopy, LucidePlus } from '@lucide/angular';
 import { Api, ApiError } from '../../core/api/api.service';
 import { CampaignSummary, SaveCampaign } from '../../core/api/models';
 import { ToastService } from '../../core/feedback/toast.service';
@@ -8,93 +8,87 @@ import { I18n, TranslatePipe } from '../../core/i18n/i18n.service';
 import { NxBadge } from '../../ui/badge';
 import { NxButton } from '../../ui/button';
 import { Confirm } from '../../ui/confirm-dialog';
-import { NxEmptyState } from '../../ui/empty-state';
+import { NxPageHeader } from '../../ui/page-header';
 import { NxPanel } from '../../ui/panel';
 import { NxSwitch } from '../../ui/switch';
+import { NxTomo } from '../../ui/tomo';
 import { CampaignForm } from './campaign-form';
 
 @Component({
   selector: 'nx-campaigns-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink, NxButton, NxPanel, NxBadge, NxEmptyState, NxSwitch, CampaignForm, TranslatePipe,
-    LucidePlus, LucideSwords, LucideCopy, LucideArchive, LucideArchiveRestore, LucideDoorOpen,
+    RouterLink, NxButton, NxPanel, NxPageHeader, NxBadge, NxSwitch, NxTomo, CampaignForm, TranslatePipe,
+    LucidePlus, LucideCopy, LucideArchive, LucideArchiveRestore,
   ],
   template: `
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="nx-eyebrow">{{ 'campanhas.sobrelinha' | t }}</p>
-        <h1 class="nx-title mt-1 text-4xl sm:text-5xl">{{ 'campanhas.titulo' | t }}</h1>
-      </div>
-      <div class="flex items-center gap-4">
-        <nx-switch id="mostrar-arquivadas" [rotulo]="'campanhas.mostrarArquivadas' | t" [ligado]="showArchived()" (ligadoChange)="toggleArchived($event)" />
-        <button nxButton variante="primario" type="button" (click)="creating.set(!creating())" [attr.aria-expanded]="creating()">
-          <svg lucidePlus [size]="16" aria-hidden="true"></svg> {{ 'campanhas.nova' | t }}
-        </button>
-      </div>
-    </div>
+    <nx-page-header [titulo]="'campanhas.titulo' | t">
+      <nx-switch id="mostrar-arquivadas" [rotulo]="'campanhas.mostrarArquivadas' | t" [ligado]="showArchived()" (ligadoChange)="toggleArchived($event)" />
+      <button nxButton variante="primario" type="button" (click)="creating.set(!creating())" [attr.aria-expanded]="creating()">
+        <svg lucidePlus [size]="16" aria-hidden="true"></svg> {{ 'campanhas.nova' | t }}
+      </button>
+    </nx-page-header>
 
     @if (creating()) {
-      <nx-panel class="nx-fade-in mt-6" [titulo]="'campanhas.nova' | t" [sobrelinha]="'campanhas.novaSobrelinha' | t">
+      <nx-panel class="nx-fade-in mt-6 max-w-3xl" [titulo]="'campanhas.nova' | t">
         <nx-campaign-form [rotuloEnviar]="'campanhas.criar' | t" [ocupado]="busy()" (salvar)="create($event)">
           <button nxButton variante="fantasma" type="button" (click)="creating.set(false)">{{ 'comum.cancelar' | t }}</button>
         </nx-campaign-form>
       </nx-panel>
     }
 
-    <section class="mt-8" [attr.aria-busy]="loading()">
+    <section class="mt-8" [attr.aria-busy]="loading()" [attr.aria-label]="'campanhas.titulo' | t">
       @if (loading()) {
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          @for (i of [1, 2, 3]; track i) { <div class="nx-skeleton h-64"></div> }
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-x-6 gap-y-9">
+          @for (i of [1, 2, 3, 4]; track i) { <div class="nx-skeleton aspect-[3/4]"></div> }
         </div>
-      } @else if (campaigns().length === 0) {
-        <nx-empty-state [titulo]="'campanhas.vazioTitulo' | t" [descricao]="'campanhas.vazioDescricao' | t">
-          <svg icone lucideSwords [size]="36" [strokeWidth]="1.25"></svg>
-          <button nxButton variante="primario" type="button" (click)="creating.set(true)">{{ 'campanhas.nova' | t }}</button>
-        </nx-empty-state>
       } @else {
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @if (campaigns().length === 0 && !showArchived()) {
+          <p class="mb-6 max-w-xl text-muted">{{ 'campanhas.vazioDescricao' | t }}</p>
+        }
+        <ul class="grid grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-x-6 gap-y-9">
+          @if (!showArchived()) {
+            <li>
+              <button type="button" (click)="creating.set(true)"
+                class="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-[3px] border border-dashed border-line-strong text-muted transition-colors hover:border-accent hover:text-accent">
+                <svg lucidePlus [size]="22" [strokeWidth]="1.5" aria-hidden="true"></svg>
+                <span>{{ 'campanhas.nova' | t }}</span>
+              </button>
+            </li>
+          }
           @for (c of campaigns(); track c.id) {
-            <li class="nx-panel group flex flex-col overflow-hidden transition-colors hover:border-line-strong">
-              <a [routerLink]="['/mestre/campanhas', c.id]" class="block">
-                <div class="relative h-36 overflow-hidden bg-surface-2">
+            <li class="group">
+              <a [routerLink]="['/mestre/campanhas', c.id]" class="block" [attr.aria-label]="c.name">
+                <nx-tomo class="group-hover:-translate-y-0.5" [id]="c.id" [nome]="c.name" [sistema]="c.gameSystem || ''"
+                  [capa]="c.hasCover ? api.coverUrl(c.id, c.version) : null" [arquivada]="c.status === 'Archived'" />
+              </a>
+              <div class="mt-2.5 flex items-start justify-between gap-2">
+                <div class="min-w-0">
                   @if (c.hasCover) {
-                    <img [src]="api.coverUrl(c.id, c.version)" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  } @else {
-                    <div class="flex h-full items-center justify-center text-line-strong" aria-hidden="true">
-                      <svg lucideSwords [size]="44" [strokeWidth]="1"></svg>
-                    </div>
+                    <p class="nx-title truncate text-lg">{{ c.name }}</p>
                   }
                   @if (c.status === 'Archived') {
-                    <nx-badge tom="alerta" class="absolute left-3 top-3 bg-bg/80">{{ 'campanhas.arquivada' | t }}</nx-badge>
+                    <nx-badge tom="alerta" class="mb-1">{{ 'campanhas.arquivada' | t }}</nx-badge>
                   }
-                </div>
-                <div class="px-5 pt-4">
-                  <h2 class="nx-title text-2xl text-ink group-hover:text-accent">{{ c.name }}</h2>
-                  <p class="mt-1 text-sm text-muted">
-                    {{ c.gameSystem || ('campanha.semSistema' | t) }}@if (c.setting) { · {{ c.setting }} }
+                  <p class="text-sm leading-snug text-muted">
+                    <span class="block">{{ i18n.count('campanhas.salas', c.roomCount) }}</span>
+                    <span class="block" [title]="i18n.date(c.updatedAt)">{{ 'campanhas.alterada' | t: { quando: i18n.day(c.updatedAt) } }}</span>
                   </p>
                 </div>
-              </a>
-              <div class="mt-auto flex items-center justify-between gap-2 px-5 pb-4 pt-3">
-                <span class="inline-flex items-center gap-1.5 text-xs text-muted">
-                  <svg lucideDoorOpen [size]="14" aria-hidden="true"></svg>
-                  {{ 'campanhas.salas' | t: { n: c.roomCount } }} · {{ i18n.date(c.updatedAt) }}
-                </span>
-                <span class="flex gap-1">
+                <span class="-mr-1.5 flex opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
                   <button nxButton variante="fantasma" tamanho="icone" type="button" (click)="duplicate(c)"
                     [attr.aria-label]="'campanhas.duplicar' | t: { nome: c.name }" [title]="'campanhas.duplicarCurto' | t">
-                    <svg lucideCopy [size]="16"></svg>
+                    <svg lucideCopy [size]="15"></svg>
                   </button>
                   @if (c.status === 'Active') {
                     <button nxButton variante="fantasma" tamanho="icone" type="button" (click)="archive(c)"
                       [attr.aria-label]="'campanhas.arquivar' | t: { nome: c.name }" [title]="'campanhas.arquivarCurto' | t">
-                      <svg lucideArchive [size]="16"></svg>
+                      <svg lucideArchive [size]="15"></svg>
                     </button>
                   } @else {
                     <button nxButton variante="fantasma" tamanho="icone" type="button" (click)="restore(c)"
                       [attr.aria-label]="'campanhas.restaurar' | t: { nome: c.name }" [title]="'campanhas.restaurarCurto' | t">
-                      <svg lucideArchiveRestore [size]="16"></svg>
+                      <svg lucideArchiveRestore [size]="15"></svg>
                     </button>
                   }
                 </span>
@@ -102,6 +96,9 @@ import { CampaignForm } from './campaign-form';
             </li>
           }
         </ul>
+        @if (campaigns().length === 0 && showArchived()) {
+          <p class="text-muted">{{ 'campanhas.semArquivadas' | t }}</p>
+        }
       }
     </section>
   `,

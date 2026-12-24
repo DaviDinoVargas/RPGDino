@@ -1,12 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #111c20;
-  --surface: #172429;
-  --line: #2c3d42;
-  --ink: #f0ecdf;
-  --muted: #9eafab;
-  --accent: #dcb581;
-  --danger: #ec8f7d;
+  --bg: #141210;
+  --line: #342e27;
+  --ink: #ece3d3;
+  --muted: #a39885;
+  --accent: #e0a04a;
+  --danger: #e8735d;
 }
 
 * { box-sizing: border-box; }
@@ -16,46 +15,53 @@ html, body { height: 100%; margin: 0; }
 body {
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgb(148 196 181 / 0.06), transparent 60%),
-    radial-gradient(900px 500px at 110% 0%, rgb(220 181 129 / 0.05), transparent 55%),
-    var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
 }
 
-.card {
-  width: min(520px, calc(100vw - 48px));
-  padding: 40px 36px;
+main {
+  width: min(460px, calc(100vw - 48px));
   text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 12px 32px -18px rgb(0 0 0 / 0.65);
 }
 
-.logo { display: block; margin: 0 auto 16px; border-radius: 14px; }
+.logo { display: block; margin: 0 auto 18px; }
 
-h1 { margin: 0 0 8px; font: 400 2rem/1.2 Georgia, "Times New Roman", serif; }
+h1 { margin: 0; font: 500 2.1rem/1.1 Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
 
-.status { margin: 0; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; }
+.status { margin-top: 22px; }
 
-.spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--line);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: girar 0.9s linear infinite;
+.status p { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Fio de progresso indeterminado no lugar do spinner. */
+.trilho {
+  display: block;
+  position: relative;
+  width: 140px;
+  height: 2px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--line);
 }
 
-@keyframes girar { to { transform: rotate(360deg); } }
+.trilho span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: var(--accent);
+  animation: correr 1.3s ease-in-out infinite;
+}
 
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+@keyframes correr {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
 
-.erro { margin-top: 8px; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .trilho span { animation: none; width: 100%; opacity: 0.5; } }
 
-.erro h2 { margin: 0 0 12px; font-size: 1rem; color: var(--danger); text-align: center; }
+.erro { margin-top: 26px; padding-top: 18px; border-top: 3px solid #a8402f; text-align: left; }
+
+.erro h2 { margin: 0 0 12px; font: 500 1.2rem/1.2 Georgia, serif; color: var(--danger); }
 
 .erro pre {
   margin: 0 0 12px;
@@ -64,10 +70,10 @@ h1 { margin: 0 0 8px; font: 400 2rem/1.2 Georgia, "Times New Roman", serif; }
   padding: 12px;
   white-space: pre-wrap;
   word-break: break-word;
-  background: var(--bg);
+  background: #100e0c;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  font: 12px/1.5 Consolas, monospace;
+  border-radius: 3px;
+  font: 12px/1.5 "Cascadia Mono", Consolas, monospace;
 }
 
 .dica { margin: 0; color: var(--muted); font-size: 0.85rem; }

@@ -6,17 +6,17 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
-    <label [attr.for]="para()" class="mb-1.5 block text-sm font-medium text-ink">
+    <label [attr.for]="para()" class="mb-1 flex items-baseline gap-2 font-medium text-ink">
       {{ rotulo() }}
       @if (opcional()) {
-        <span class="ml-1 text-xs font-normal text-muted">({{ opcional() }})</span>
+        <span class="nx-sc text-xs">{{ opcional() }}</span>
       }
     </label>
     <ng-content />
     @if (erro()) {
-      <p class="mt-1.5 text-sm text-danger" role="alert" [id]="para() + '-erro'">{{ erro() }}</p>
+      <p class="mt-1 text-sm text-danger" role="alert" [id]="para() + '-erro'">{{ erro() }}</p>
     } @else if (dica()) {
-      <p class="mt-1.5 text-xs text-muted" [id]="para() + '-dica'">{{ dica() }}</p>
+      <p class="mt-1 text-sm text-muted" [id]="para() + '-dica'">{{ dica() }}</p>
     }
   `,
 })

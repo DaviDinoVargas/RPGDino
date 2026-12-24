@@ -9,7 +9,7 @@ Base: `http://<host>:47110`. JSON em camelCase; enums como texto. Erros seguem *
 | 403 | `proibido` | Sem permissão (ex.: senha da sala incorreta, sala de outra pessoa). |
 | 404 | `nao_encontrado` | Recurso inexistente. |
 | 409 | código da regra | Regras de domínio: `conflito_de_versao`, `sala_cheia`, `sala_pausada`, `sala_encerrada`, `participante_bloqueado`, `espectadores_desativados`, `campanha_arquivada`, `codigo_invalido`… |
-| 429 | — | Limite de taxa excedido. |
+| 429 | - | Limite de taxa excedido. |
 
 A referência interativa (OpenAPI + Scalar) fica em **`/api/docs`** quando o servidor roda em `Development` ou com `Nexus:ExposeApiDocs=true`.
 
@@ -23,9 +23,9 @@ A referência interativa (OpenAPI + Scalar) fica em **`/api/docs`** quando o ser
 
 Políticas de autorização:
 
-- **Anfitrião** — token emitido por `POST /api/anfitriao/sessao`, que só responde a requisições do próprio computador (loopback, `Host` local e sem cabeçalhos de proxy).
-- **Autenticado** — qualquer identidade válida e não revogada.
-- **Limites de taxa** — `identidade` (20/min por IP) e `entrada` (12/min por IP).
+- **Anfitrião**: token emitido por `POST /api/anfitriao/sessao`, que só responde a requisições do próprio computador (loopback, `Host` local e sem cabeçalhos de proxy).
+- **Autenticado**: qualquer identidade válida e não revogada.
+- **Limites de taxa**: `identidade` (20/min por IP) e `entrada` (12/min por IP).
 
 ## Servidor
 

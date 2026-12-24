@@ -1,7 +1,6 @@
 import { PresenceOverlay } from '../../core/realtime/presence-overlay';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideCrown, LucideEye, LucideHourglass, LucideShieldOff, LucideSword } from '@lucide/angular';
 import { Api, ApiError } from '../../core/api/api.service';
 import { ParticipantStatus, RoomState } from '../../core/api/models';
 import { SessionStore } from '../../core/auth/session.store';
@@ -11,7 +10,7 @@ import { RealtimeChannel } from '../../core/realtime/realtime-channel';
 import { NxBadge } from '../../ui/badge';
 import { NxButton } from '../../ui/button';
 import { NxConnectionIndicator } from '../../ui/connection-indicator';
-import { NxPanel } from '../../ui/panel';
+import { NxPageHeader } from '../../ui/page-header';
 import { ROLE, ROOM_STATUS } from '../master/status-labels';
 
 type LobbyPhase = 'carregando' | 'aguardando' | 'na-sala' | 'sem-acesso';
@@ -23,81 +22,79 @@ type LobbyPhase = 'carregando' | 'aguardando' | 'na-sala' | 'sem-acesso';
 @Component({
   selector: 'nx-lobby-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NxPanel, NxBadge, NxButton, NxConnectionIndicator, TranslatePipe, LucideHourglass, LucideShieldOff, LucideCrown, LucideEye, LucideSword],
+  imports: [RouterLink, NxPageHeader, NxBadge, NxButton, NxConnectionIndicator, TranslatePipe],
   template: `
     @switch (phase()) {
       @case ('carregando') {
-        <div class="nx-skeleton mx-auto h-64 max-w-3xl"></div>
+        <div class="nx-skeleton mx-auto h-56 max-w-md"></div>
       }
       @case ('aguardando') {
-        <section class="nx-panel nx-fade-in mx-auto max-w-xl p-10 text-center" aria-live="polite">
-          <svg lucideHourglass [size]="40" [strokeWidth]="1.25" class="mx-auto animate-pulse text-accent" aria-hidden="true"></svg>
-          <h1 class="nx-title mt-4 text-3xl">{{ 'sala.aguardandoTitulo' | t }}</h1>
-          <p class="mt-2 text-muted">{{ 'sala.aguardandoDescricao' | t: { sala: state()?.roomName ?? '' } }}</p>
-          <div class="mt-6 flex justify-center">
+        <section class="nx-panel nx-fade-in mx-auto max-w-md border-t-[3px] border-t-accent px-8 py-9" aria-live="polite">
+          <p class="nx-sc text-xs">{{ state()?.roomName ?? '' }}</p>
+          <h1 class="nx-title mt-1 text-3xl">{{ 'sala.aguardandoTitulo' | t }}</h1>
+          <p class="mt-3 text-muted">{{ 'sala.aguardandoDescricao' | t: { sala: state()?.roomName ?? '' } }}</p>
+          <div class="mt-6 border-t border-line pt-4">
             <nx-connection-indicator [estado]="identityChannel?.state() ?? 'desconectado'" [latencia]="identityChannel?.latencyMs() ?? null" />
           </div>
         </section>
       }
       @case ('sem-acesso') {
-        <section class="nx-panel nx-fade-in mx-auto max-w-xl p-10 text-center" role="alert">
-          <svg lucideShieldOff [size]="40" [strokeWidth]="1.25" class="mx-auto text-danger" aria-hidden="true"></svg>
-          <h1 class="nx-title mt-4 text-3xl">{{ 'sala.semAcessoTitulo' | t }}</h1>
-          <p class="mt-2 text-muted">{{ i18n.t('sala.motivo.' + reason()) }}</p>
+        <section class="nx-panel nx-fade-in mx-auto max-w-md border-t-[3px] border-t-seal px-8 py-9" role="alert">
+          <h1 class="nx-title text-3xl">{{ 'sala.semAcessoTitulo' | t }}</h1>
+          <p class="mt-3 text-muted">{{ i18n.t('sala.motivo.' + reason()) }}</p>
           <a nxButton variante="primario" class="mt-6" routerLink="/entrar">{{ 'sala.voltarEntrada' | t }}</a>
         </section>
       }
       @case ('na-sala') {
         @if (state(); as s) {
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p class="nx-eyebrow">{{ s.campaignName }}</p>
-              <h1 class="nx-title mt-1 flex flex-wrap items-center gap-3 text-4xl">
-                {{ s.roomName }}
-                <nx-badge [tom]="roomStatus[s.status].tone" class="font-sans">{{ roomStatus[s.status].key | t }}</nx-badge>
-              </h1>
-            </div>
+          <nx-page-header [titulo]="s.roomName">
+            <p contexto class="mb-3 flex flex-wrap items-center gap-3">
+              <span class="nx-sc">{{ s.campaignName }}</span>
+              <nx-badge [tom]="roomStatus[s.status].tone">{{ roomStatus[s.status].key | t }}</nx-badge>
+            </p>
             <nx-connection-indicator [estado]="roomChannel?.state() ?? 'desconectado'" [latencia]="roomChannel?.latencyMs() ?? null" />
-          </div>
+          </nx-page-header>
 
           @if (s.status === 'Paused') {
-            <p class="mt-4 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-warning" role="status">{{ 'sala.pausadaAviso' | t }}</p>
+            <p class="mt-6 border-l-[3px] border-warning bg-warning/10 py-3 pl-4 pr-3 text-warning" role="status">{{ 'sala.pausadaAviso' | t }}</p>
           }
 
-          <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
-            <nx-panel [titulo]="'sala.quemEstaAqui' | t" [sobrelinha]="'sala.online' | t: { n: onlineCount() }">
+          <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+            <section aria-labelledby="mesa-titulo">
+              <h2 id="mesa-titulo" class="nx-title nx-rule-head text-2xl">{{ 'sala.quemEstaAqui' | t }}</h2>
               @if (s.members.length === 0) {
-                <p class="text-sm text-muted">{{ 'sala.participantesOcultos' | t }}</p>
+                <p class="mt-3 text-muted">{{ 'sala.participantesOcultos' | t }}</p>
               } @else {
-                <ul class="grid gap-3 sm:grid-cols-2" aria-live="polite">
+                <ul class="mt-2" aria-live="polite">
                   @for (m of s.members; track m.participantId) {
-                    <li class="flex items-center gap-3 rounded-lg border border-line bg-surface-2 p-3">
-                      <span class="relative flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-accent" aria-hidden="true">
-                        @switch (m.role) {
-                          @case ('GameMaster') { <svg lucideCrown [size]="18"></svg> }
-                          @case ('Spectator') { <svg lucideEye [size]="18"></svg> }
-                          @default { <svg lucideSword [size]="18"></svg> }
-                        }
-                        <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface-2" [class]="m.online ? 'bg-success' : 'bg-line-strong'"></span>
+                    <li class="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
+                      <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] bg-surface-2 font-display text-lg"
+                        [class.text-accent]="m.role === 'GameMaster'" aria-hidden="true">
+                        {{ m.displayName.charAt(0).toUpperCase() }}
+                        <span class="absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-[1px] ring-2 ring-bg" [class]="m.online ? 'bg-success' : 'bg-line-strong'"></span>
                       </span>
-                      <span class="min-w-0">
-                        <span class="block truncate font-medium">{{ m.displayName }}@if (m.participantId === s.me.participantId) { <span class="text-muted"> ({{ 'participante.voce' | t }})</span> }</span>
-                        <span class="block text-xs text-muted">{{ role[m.role] | t }} · {{ (m.online ? 'participante.online' : 'participante.offline') | t }}</span>
+                      <span class="min-w-0 flex-1">
+                        <span class="block truncate text-[1.05rem] font-medium">{{ m.displayName }}</span>
+                        <span class="block text-sm text-muted">{{ role[m.role] | t }}, {{ (m.online ? 'participante.online' : 'participante.offline') | t }}</span>
                       </span>
+                      @if (m.participantId === s.me.participantId) {
+                        <span class="nx-sc text-xs">{{ 'participante.voce' | t }}</span>
+                      }
                     </li>
                   }
                 </ul>
               }
-            </nx-panel>
+            </section>
 
-            <nx-panel [titulo]="'sala.suasPermissoes' | t" [sobrelinha]="role[s.me.role] | t">
-              <ul class="space-y-1.5 text-sm">
+            <aside aria-labelledby="permissoes-titulo">
+              <h2 id="permissoes-titulo" class="nx-title nx-rule-head text-2xl">{{ 'sala.suasPermissoes' | t }}</h2>
+              <ul class="mt-3 space-y-1.5">
                 @for (p of s.me.permissions; track p) {
-                  <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true"></span>{{ i18n.t('permissao.' + p) }}</li>
+                  <li class="flex items-baseline gap-2.5"><span class="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-[1px] bg-secondary" aria-hidden="true"></span>{{ i18n.t('permissao.' + p) }}</li>
                 }
               </ul>
-              <p class="mt-4 text-xs text-muted">{{ 'sala.permissoesDica' | t }}</p>
-            </nx-panel>
+              <p class="mt-4 text-sm text-muted">{{ 'sala.permissoesDica' | t }}</p>
+            </aside>
           </div>
         }
       }

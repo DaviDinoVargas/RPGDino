@@ -1,20 +1,29 @@
-/* Nexus Tabletop — design system
- * Tokens semânticos em variáveis CSS (--nx-*) trocados por tema via [data-theme].
- * O Tailwind expõe esses tokens como utilitários (bg-surface, text-muted, border-line...).
+/* Nexus Tabletop: estilos globais.
+ * Cores e medidas ficam em variáveis --nx-* trocadas por [data-theme]; o Tailwind
+ * as expõe como utilitários (bg-surface, text-muted, border-line...).
  */
-@import "@fontsource/baskervville/400.css";
-@import "@fontsource/baskervville/600.css";
-@import "@fontsource-variable/inter";
+@import "@fontsource/alegreya/latin-400.css";
+@import "@fontsource/alegreya/latin-500.css";
+@import "@fontsource/alegreya/latin-400-italic.css";
+@import "@fontsource/alegreya-sans/latin-400.css";
+@import "@fontsource/alegreya-sans/latin-500.css";
+@import "@fontsource/alegreya-sans/latin-700.css";
+@import "@fontsource/alegreya-sans/latin-400-italic.css";
+@import "@fontsource/alegreya-sans-sc/latin-500.css";
+@import "@fontsource/alegreya-sans-sc/latin-700.css";
 @import "@angular/cdk/overlay-prebuilt.css";
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: "Baskervville", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Alegreya", Georgia, "Times New Roman", serif;
+  --font-sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --font-sc: "Alegreya Sans SC", "Alegreya Sans", "Segoe UI", sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
 
   --color-bg: var(--nx-bg);
   --color-surface: var(--nx-surface);
   --color-surface-2: var(--nx-surface-2);
+  --color-sunken: var(--nx-sunken);
   --color-raised: var(--nx-raised);
   --color-line: var(--nx-line);
   --color-line-strong: var(--nx-line-strong);
@@ -24,77 +33,85 @@
   --color-accent-soft: var(--nx-accent-soft);
   --color-on-accent: var(--nx-on-accent);
   --color-secondary: var(--nx-secondary);
+  --color-seal: var(--nx-seal);
   --color-success: var(--nx-success);
   --color-warning: var(--nx-warning);
   --color-danger: var(--nx-danger);
 
-  --radius-panel: 10px;
-  --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -18px rgb(0 0 0 / 0.65);
+  --radius-panel: 3px;
 }
 
-/* Tema padrão: Abismo (dark fantasy, grafite com dourado) */
+/* Abismo: grafite quente, âmbar de vela para ações e lacre para a marca. */
 :root,
 [data-theme="abismo"] {
   color-scheme: dark;
-  --nx-bg: #111c20;
-  --nx-surface: #172429;
-  --nx-surface-2: #1c2c31;
-  --nx-raised: #22363b;
-  --nx-line: #2c3d42;
-  --nx-line-strong: #3c5157;
-  --nx-ink: #f0ecdf;
-  --nx-muted: #9eafab;
-  --nx-accent: #dcb581;
-  --nx-accent-soft: rgb(220 181 129 / 0.14);
-  --nx-on-accent: #1b1407;
-  --nx-secondary: #94c4b5;
-  --nx-success: #8fcf9f;
-  --nx-warning: #e8c46b;
-  --nx-danger: #ec8f7d;
-  --nx-texture: radial-gradient(1200px 600px at 10% -10%, rgb(148 196 181 / 0.06), transparent 60%),
-    radial-gradient(900px 500px at 110% 0%, rgb(220 181 129 / 0.05), transparent 55%);
+  --nx-bg: #141210;
+  --nx-surface: #1b1815;
+  --nx-surface-2: #221e1a;
+  --nx-sunken: #100e0c;
+  --nx-raised: #2a2520;
+  --nx-line: #342e27;
+  --nx-line-strong: #4d443a;
+  --nx-ink: #ece3d3;
+  --nx-muted: #a39885;
+  --nx-accent: #e0a04a;
+  --nx-accent-soft: rgb(224 160 74 / 0.13);
+  --nx-on-accent: #1d1206;
+  --nx-accent-edge: #a8712c;
+  --nx-secondary: #86a3c6;
+  --nx-seal: #a8402f;
+  --nx-success: #93bd7a;
+  --nx-warning: #e4c15f;
+  --nx-danger: #e8735d;
+  --nx-grain-opacity: 0.05;
 }
 
-/* Tema claro: Pergaminho */
+/* Pergaminho: tema claro, papel e tinta sépia. */
 [data-theme="pergaminho"] {
   color-scheme: light;
-  --nx-bg: #f3ede0;
-  --nx-surface: #fbf7ee;
-  --nx-surface-2: #f6f0e3;
-  --nx-raised: #ffffff;
-  --nx-line: #ddd1b9;
-  --nx-line-strong: #c4b496;
-  --nx-ink: #2b2519;
-  --nx-muted: #6b604c;
-  --nx-accent: #8f6126;
-  --nx-accent-soft: rgb(143 97 38 / 0.12);
-  --nx-on-accent: #fffaf0;
-  --nx-secondary: #2f7465;
-  --nx-success: #2f7a45;
-  --nx-warning: #8a6400;
-  --nx-danger: #a8402e;
-  --nx-texture: none;
+  --nx-bg: #efe8da;
+  --nx-surface: #f8f3e8;
+  --nx-surface-2: #f2ebdc;
+  --nx-sunken: #e8e0ce;
+  --nx-raised: #fffdf8;
+  --nx-line: #d6cab2;
+  --nx-line-strong: #b9a98a;
+  --nx-ink: #2a231a;
+  --nx-muted: #6c604e;
+  --nx-accent: #9a5a14;
+  --nx-accent-soft: rgb(154 90 20 / 0.12);
+  --nx-on-accent: #fff8ec;
+  --nx-accent-edge: #6e3f0b;
+  --nx-secondary: #2f5f8f;
+  --nx-seal: #9a3324;
+  --nx-success: #3d7535;
+  --nx-warning: #8a6200;
+  --nx-danger: #a83a28;
+  --nx-grain-opacity: 0.07;
 }
 
-/* Tema de alto contraste para acessibilidade */
+/* Alto contraste para acessibilidade: sem textura, bordas fortes. */
 [data-theme="contraste"] {
   color-scheme: dark;
   --nx-bg: #000000;
   --nx-surface: #0b0b0b;
   --nx-surface-2: #141414;
+  --nx-sunken: #000000;
   --nx-raised: #1c1c1c;
   --nx-line: #6b6b6b;
-  --nx-line-strong: #a3a3a3;
+  --nx-line-strong: #b0b0b0;
   --nx-ink: #ffffff;
   --nx-muted: #d6d6d6;
   --nx-accent: #ffd166;
   --nx-accent-soft: rgb(255 209 102 / 0.18);
   --nx-on-accent: #000000;
+  --nx-accent-edge: #b8902f;
   --nx-secondary: #7ee0ff;
+  --nx-seal: #ff7a66;
   --nx-success: #7dff9b;
   --nx-warning: #ffd166;
   --nx-danger: #ff8a7a;
-  --nx-texture: none;
+  --nx-grain-opacity: 0;
 }
 
 html {
@@ -104,12 +121,23 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--nx-texture), var(--nx-bg);
-  background-attachment: fixed;
+  background-color: var(--nx-bg);
   color: var(--nx-ink);
   font-family: var(--font-sans);
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Grão de papel bem leve; some no alto contraste. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--nx-grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* Movimento reduzido (preferência do sistema ou do usuário) */
@@ -125,7 +153,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--nx-accent);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 ::selection {
@@ -135,35 +162,55 @@ body {
 @layer components {
   .nx-title {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.005em;
-    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
   }
 
-  .nx-eyebrow {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  /* Versalete para rótulos e cabeçalhos curtos. */
+  .nx-sc {
+    font-family: var(--font-sc);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
     color: var(--nx-muted);
+  }
+
+  /* Cabeçalho de seção com fio correndo até a margem, como em livro impresso. */
+  .nx-rule-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .nx-rule-head::after {
+    content: "";
+    flex: 1;
+    min-width: 2rem;
+    border-bottom: 1px solid var(--nx-line);
+    transform: translateY(-0.3em);
   }
 
   .nx-panel {
     background: var(--nx-surface);
     border: 1px solid var(--nx-line);
     border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-panel);
   }
 
   .nx-input {
     width: 100%;
-    background: var(--nx-surface-2);
+    background: var(--nx-sunken);
     border: 1px solid var(--nx-line);
-    border-radius: 8px;
+    border-radius: 3px;
     color: var(--nx-ink);
-    padding: 0.55rem 0.75rem;
+    padding: 0.5rem 0.7rem;
     font: inherit;
-    transition: border-color 120ms ease, box-shadow 120ms ease;
+    transition: border-color 120ms ease;
+  }
+
+  .nx-input::placeholder {
+    color: var(--nx-muted);
+    opacity: 0.6;
   }
 
   .nx-input:hover {
@@ -173,7 +220,7 @@ body {
   .nx-input:focus {
     outline: none;
     border-color: var(--nx-accent);
-    box-shadow: 0 0 0 3px var(--nx-accent-soft);
+    box-shadow: inset 0 -2px 0 var(--nx-accent);
   }
 
   .nx-input[aria-invalid="true"] {
@@ -181,36 +228,116 @@ body {
   }
 
   .nx-code {
-    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    letter-spacing: 0.12em;
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+
+  .nx-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85em;
   }
 
   .nx-skeleton {
-    background: linear-gradient(90deg, var(--nx-surface-2), var(--nx-raised), var(--nx-surface-2));
-    background-size: 200% 100%;
-    animation: nx-shimmer 1.4s ease-in-out infinite;
-    border-radius: 6px;
+    background: var(--nx-surface-2);
+    border-radius: 3px;
+    animation: nx-pulse 1.6s ease-in-out infinite;
   }
 
   .nx-fade-in {
-    animation: nx-fade-in 220ms ease-out both;
+    animation: nx-fade-in 160ms ease-out both;
+  }
+
+  /* Tomo: capa vertical de campanha, com lombada e moldura dourada dupla. */
+  .nx-tomo {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 2px 4px 4px 2px;
+    background-color: var(--nx-tomo, #3a3d42);
+    color: #efe2c4;
+    box-shadow:
+      inset 7px 0 0 rgb(0 0 0 / 0.28),
+      inset 8px 0 0 rgb(255 255 255 / 0.06),
+      0 1px 0 rgb(0 0 0 / 0.4),
+      0 10px 18px -12px rgb(0 0 0 / 0.7);
+  }
+
+  .nx-tomo::before,
+  .nx-tomo::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid rgb(214 178 106 / 0.5);
+  }
+
+  .nx-tomo::before {
+    inset: 10px 10px 10px 18px;
+  }
+
+  .nx-tomo::after {
+    inset: 14px 14px 14px 22px;
+    border-color: rgb(214 178 106 / 0.22);
+  }
+
+  .nx-tomo-img::before,
+  .nx-tomo-img::after {
+    display: none;
+  }
+
+  .nx-tomo-0 { --nx-tomo: #5b2620; }
+  .nx-tomo-1 { --nx-tomo: #27402f; }
+  .nx-tomo-2 { --nx-tomo: #23324a; }
+  .nx-tomo-3 { --nx-tomo: #4a3520; }
+  .nx-tomo-4 { --nx-tomo: #3a3d42; }
+  .nx-tomo-5 { --nx-tomo: #4b2a44; }
+
+  /* Canhoto de convite com picote entre o código e o resto. */
+  .nx-canhoto {
+    position: relative;
+    background: var(--nx-surface-2);
+    border: 1px solid var(--nx-line-strong);
+    border-radius: 3px;
+  }
+
+  .nx-canhoto-picote {
+    position: relative;
+    border-top: 2px dashed var(--nx-line-strong);
+  }
+
+  .nx-canhoto-picote::before,
+  .nx-canhoto-picote::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nx-bg);
+    border: 1px solid var(--nx-line-strong);
+  }
+
+  .nx-canhoto-picote::before {
+    left: -9px;
+    clip-path: inset(0 0 0 50%);
+  }
+
+  .nx-canhoto-picote::after {
+    right: -9px;
+    clip-path: inset(0 50% 0 0);
   }
 }
 
-@keyframes nx-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-
-  to {
-    background-position: -200% 0;
+@keyframes nx-pulse {
+  50% {
+    opacity: 0.55;
   }
 }
 
 @keyframes nx-fade-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(3px);
   }
 
   to {
@@ -228,6 +355,5 @@ body {
 }
 
 .nx-backdrop {
-  background: rgb(5 10 12 / 0.6);
-  backdrop-filter: blur(2px);
+  background: rgb(8 6 4 / 0.66);
 }

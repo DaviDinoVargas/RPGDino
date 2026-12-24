@@ -1,4 +1,4 @@
-# ADR 0007 — Concorrência otimista por versão e comandos idempotentes
+# ADR 0007: Concorrência otimista por versão e comandos idempotentes
 
 **Status:** aceito · **Data:** 2026-12-04
 

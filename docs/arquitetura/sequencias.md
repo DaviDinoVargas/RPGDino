@@ -80,6 +80,6 @@ sequenceDiagram
   end
   H->>H: Valida participante e geração
   H-->>B: Conectado
-  B->>H: GetState() — descarta a projeção local
+  B->>H: GetState(): descarta a projeção local
   H-->>B: Estado atual
 ```

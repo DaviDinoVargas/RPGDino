@@ -2,11 +2,11 @@
 
 O Nexus Tabletop é **local-first**: o computador do mestre roda o servidor, guarda todos os dados e entrega a interface. Jogadores usam apenas o navegador. Não há nuvem obrigatória, conta online nem serviço pago.
 
-## C4 — Contexto
+## C4: Contexto
 
 ```mermaid
 C4Context
-  title Nexus Tabletop — contexto
+  title Nexus Tabletop: contexto
   Person(mestre, "Mestre", "Prepara campanhas e conduz a sessão")
   Person(jogador, "Jogador", "Participa pelo navegador, sem instalar nada")
   System(nexus, "Nexus Tabletop", "Aplicativo desktop + servidor local + cliente web")
@@ -16,11 +16,11 @@ C4Context
   Rel(jogador, tailscale, "Conecta-se à rede do mestre")
 ```
 
-## C4 — Contêineres
+## C4: Contêineres
 
 ```mermaid
 C4Container
-  title Nexus Tabletop — contêineres (computador do mestre)
+  title Nexus Tabletop: contêineres (computador do mestre)
   Person(mestre, "Mestre")
   Person(jogador, "Jogador")
   Container(desktop, "Aplicativo desktop", "Tauri 2 / Rust + WebView2", "Janela do mestre; inicia e acompanha o servidor")
@@ -37,7 +37,7 @@ C4Container
   Rel(servidor, arquivos, "Leitura e escrita")
 ```
 
-## C4 — Componentes do servidor
+## C4: Componentes do servidor
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ Monólito modular com Clean Architecture. As dependências apontam para dentro e
 
 | Projeto | Responsabilidade | Pode depender de |
 | --- | --- | --- |
-| `Nexus.SharedKernel` | `Entity`, `AggregateRoot` (versão + eventos), exceções, `Guard` | — |
+| `Nexus.SharedKernel` | `Entity`, `AggregateRoot` (versão + eventos), exceções, `Guard` | - |
 | `Nexus.Domain` | Regras de negócio puras, sem I/O | SharedKernel |
 | `Nexus.Application` | Casos de uso, contratos, validação, portas | Domain |
 | `Nexus.Infrastructure` | EF Core, arquivos, segurança, rede | Application |

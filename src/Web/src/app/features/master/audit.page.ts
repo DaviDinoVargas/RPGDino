@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { LucideUserX } from '@lucide/angular';
 import { Api, ApiError } from '../../core/api/api.service';
 import { AuditEntry, KnownIdentity } from '../../core/api/models';
@@ -7,55 +7,48 @@ import { I18n, TranslatePipe } from '../../core/i18n/i18n.service';
 import { NxBadge } from '../../ui/badge';
 import { NxButton } from '../../ui/button';
 import { Confirm } from '../../ui/confirm-dialog';
-import { NxPanel } from '../../ui/panel';
+import { NxPageHeader } from '../../ui/page-header';
 
 @Component({
   selector: 'nx-audit-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NxPanel, NxButton, NxBadge, TranslatePipe, LucideUserX],
+  imports: [NxPageHeader, NxButton, NxBadge, TranslatePipe, LucideUserX],
   template: `
-    <p class="nx-eyebrow">{{ 'auditoria.sobrelinha' | t }}</p>
-    <h1 class="nx-title mt-1 text-4xl">{{ 'auditoria.titulo' | t }}</h1>
+    <nx-page-header [titulo]="'auditoria.titulo' | t" />
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_24rem]">
-      <nx-panel [titulo]="'auditoria.registro' | t">
+    <div class="mt-8 grid gap-x-14 gap-y-12 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <section aria-labelledby="registro-titulo">
+        <h2 id="registro-titulo" class="nx-title nx-rule-head text-2xl">{{ 'auditoria.registro' | t }}</h2>
         @if (entries().length === 0) {
-          <p class="text-sm text-muted">{{ 'auditoria.vazio' | t }}</p>
+          <p class="mt-3 text-muted">{{ 'auditoria.vazio' | t }}</p>
         } @else {
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <caption class="sr-only">{{ 'auditoria.registro' | t }}</caption>
-              <thead class="nx-eyebrow border-b border-line">
-                <tr>
-                  <th scope="col" class="py-2 pr-4 font-semibold">{{ 'auditoria.quando' | t }}</th>
-                  <th scope="col" class="py-2 pr-4 font-semibold">{{ 'auditoria.acao' | t }}</th>
-                  <th scope="col" class="py-2 font-semibold">{{ 'auditoria.detalhes' | t }}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-line">
-                @for (e of entries(); track e.id) {
-                  <tr>
-                    <td class="whitespace-nowrap py-2 pr-4 text-muted">{{ i18n.date(e.occurredAt) }}</td>
-                    <td class="py-2 pr-4">{{ i18n.t('acao.' + e.action) }}</td>
-                    <td class="py-2 text-muted">{{ e.details ?? '—' }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
+          @for (day of days(); track day.key) {
+            <h3 class="nx-sc mt-6 border-b border-line-strong pb-1 text-sm">{{ i18n.day(day.date) }}</h3>
+            <ol>
+              @for (e of day.entries; track e.id) {
+                <li class="grid grid-cols-[3.6rem_minmax(0,1fr)] gap-x-4 border-b border-line py-2 last:border-b-0 sm:grid-cols-[3.6rem_14rem_minmax(0,1fr)]">
+                  <time class="nx-num pt-0.5 text-muted" [attr.datetime]="e.occurredAt">{{ i18n.time(e.occurredAt) }}</time>
+                  <span>{{ i18n.t('acao.' + e.action) }}</span>
+                  <span class="col-start-2 truncate text-muted sm:col-start-auto">{{ e.details ?? '' }}</span>
+                </li>
+              }
+            </ol>
+          }
         }
-      </nx-panel>
+      </section>
 
-      <nx-panel class="self-start" [titulo]="'auditoria.identidades' | t" [sobrelinha]="'auditoria.identidadesSobrelinha' | t">
+      <aside aria-labelledby="identidades-titulo">
+        <h2 id="identidades-titulo" class="nx-title nx-rule-head text-2xl">{{ 'auditoria.identidades' | t }}</h2>
         @if (identities().length === 0) {
-          <p class="text-sm text-muted">{{ 'auditoria.semIdentidades' | t }}</p>
+          <p class="mt-3 text-sm text-muted">{{ 'auditoria.semIdentidades' | t }}</p>
         } @else {
-          <ul class="divide-y divide-line">
+          <ul class="mt-2">
             @for (i of identities(); track i.identityId) {
-              <li class="flex items-center gap-3 py-3">
+              <li class="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
                 <div class="min-w-0 flex-1">
-                  <p class="font-medium">{{ i.displayName }}</p>
-                  <p class="truncate text-xs text-muted">{{ i.rooms.join(', ') || ('auditoria.semSalas' | t) }} · {{ i18n.date(i.lastSeenAt) }}</p>
+                  <p class="font-medium" [class.line-through]="i.revoked" [class.text-muted]="i.revoked">{{ i.displayName }}</p>
+                  <p class="truncate text-sm text-muted">{{ i.rooms.join(', ') || ('auditoria.semSalas' | t) }}</p>
+                  <p class="text-sm text-muted">{{ 'auditoria.vistoEm' | t: { quando: i18n.date(i.lastSeenAt) } }}</p>
                 </div>
                 @if (i.revoked) {
                   <nx-badge tom="perigo">{{ 'auditoria.revogada' | t }}</nx-badge>
@@ -69,7 +62,7 @@ import { NxPanel } from '../../ui/panel';
             }
           </ul>
         }
-      </nx-panel>
+      </aside>
     </div>
   `,
 })
@@ -80,6 +73,21 @@ export class AuditPage {
   private readonly confirm = inject(Confirm);
   protected readonly entries = signal<AuditEntry[]>([]);
   protected readonly identities = signal<KnownIdentity[]>([]);
+
+  /** Registro agrupado por dia, na ordem em que chega (mais recente primeiro). */
+  protected readonly days = computed(() => {
+    const groups: { key: string; date: string; entries: AuditEntry[] }[] = [];
+    for (const entry of this.entries()) {
+      const key = new Date(entry.occurredAt).toDateString();
+      const last = groups.at(-1);
+      if (last?.key === key) {
+        last.entries.push(entry);
+      } else {
+        groups.push({ key, date: entry.occurredAt, entries: [entry] });
+      }
+    }
+    return groups;
+  });
 
   constructor() {
     void this.load();

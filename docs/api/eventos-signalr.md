@@ -8,7 +8,7 @@ O token vai na query string `access_token` (padrão do SignalR para WebSocket). 
 
 | Token | Obtido em | Escopo |
 | --- | --- | --- |
-| Identidade | `POST /api/identidades/token` ou `POST /api/anfitriao/sessao` | Só o grupo `identidade:{id}` — usado pelo jogador enquanto aguarda aprovação. |
+| Identidade | `POST /api/identidades/token` ou `POST /api/anfitriao/sessao` | Só o grupo `identidade:{id}`, usado pelo jogador enquanto aguarda aprovação. |
 | Sala | `POST /api/salas/{id}/sessao` | Grupos da sala. Carrega `nexus:room`, `nexus:participant` e `nexus:gen`. |
 
 Na conexão com token de sala o servidor revalida, contra o banco, se o participante continua aprovado e se a **geração de acesso** (`nexus:gen`) é a atual. Expulsão, bloqueio e troca de código incrementam a geração: tokens antigos deixam de abrir conexão mesmo antes de expirar. Se a validação falhar, o servidor envia `acessoRevogado` com motivo `sem_acesso` e encerra a conexão.

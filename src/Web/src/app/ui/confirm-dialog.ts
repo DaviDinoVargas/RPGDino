@@ -15,7 +15,7 @@ export interface ConfirmOptions {
   selector: 'nx-confirm-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxButton, TranslatePipe],
-  host: { class: 'nx-panel nx-fade-in block w-[min(28rem,calc(100vw-2rem))] p-6' },
+  host: { class: 'nx-panel nx-fade-in block w-[min(27rem,calc(100vw-2rem))] border-t-[3px] p-6 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.9)]', '[class.border-t-seal]': 'data.danger', '[class.border-t-accent]': '!data.danger' },
   template: `
     <h2 class="nx-title text-2xl" id="confirmacao-titulo">{{ data.title }}</h2>
     <p class="mt-3 text-sm text-muted" id="confirmacao-mensagem">{{ data.message }}</p>

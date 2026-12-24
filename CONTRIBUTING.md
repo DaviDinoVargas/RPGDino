@@ -2,9 +2,9 @@
 
 ## Fluxo de branches
 
-- `main` — versões publicadas (uma tag por fase: `v0.1.0`, `v0.2.0`…).
-- `develop` — integração.
-- `feature/<modulo>` — um módulo por branch, com vários commits pequenos; entra em `develop` com `merge --no-ff`.
+- `main`: versões publicadas (uma tag por fase: `v0.1.0`, `v0.2.0`…).
+- `develop`: integração.
+- `feature/<modulo>`: um módulo por branch, com vários commits pequenos; entra em `develop` com `merge --no-ff`.
 
 ## Commits
 

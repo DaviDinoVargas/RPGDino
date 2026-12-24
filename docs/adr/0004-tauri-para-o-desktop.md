@@ -1,4 +1,4 @@
-# ADR 0004 — Tauri 2 para o aplicativo desktop
+# ADR 0004: Tauri 2 para o aplicativo desktop
 
 **Status:** aceito · **Data:** 2026-12-04
 

@@ -1,4 +1,4 @@
-# ADR 0006 — Comandos por HTTP e SignalR para notificações após o commit
+# ADR 0006: Comandos por HTTP e SignalR para notificações após o commit
 
 **Status:** aceito · **Data:** 2026-12-04
 
