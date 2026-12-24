@@ -2,16 +2,16 @@
 
 ## Campanhas
 
-Em **Campanhas**, crie uma campanha com nome e, se quiser, sistema de regras, ambientação e descrição. No painel da campanha você pode editar os detalhes, a história, trocar a capa (PNG, JPEG ou WebP até 5 MB), duplicar ou arquivar. Campanhas arquivadas saem da lista principal (use *Mostrar arquivadas*) e podem ser restauradas sem perda de dados.
+Em **Campanhas**, crie uma campanha com nome e, se quiser, sistema de regras, ambientação e descrição. Na página da campanha você pode editar os detalhes, a história, trocar a capa (PNG, JPEG ou WebP até 5 MB), duplicar ou arquivar. Campanhas arquivadas saem da lista principal (ligue *Arquivadas* no topo da estante) e podem ser restauradas sem perda de dados.
 
 ## Salas
 
 Uma campanha pode ter várias salas (ex.: "Mesa principal" e "Sessão extra"). Ao criar uma sala você define:
 
-- **Limite de jogadores** — espectadores não contam.
-- **Senha** — pedida só na primeira entrada de cada jogador.
-- **Sala pública** — aparece na lista da tela de entrada deste servidor.
-- **Aprovar cada entrada** — novos jogadores esperam sua decisão; quem já foi aprovado volta direto.
+- **Limite de jogadores**: espectadores não contam.
+- **Senha**: pedida só na primeira entrada de cada jogador.
+- **Sala pública**: aparece na lista da tela de entrada deste servidor.
+- **Aprovar cada entrada**: novos jogadores esperam sua decisão; quem já foi aprovado volta direto.
 - **Permitir espectadores**.
 
 ## Convidando jogadores

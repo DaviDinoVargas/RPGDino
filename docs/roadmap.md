@@ -4,14 +4,14 @@ Entrega por fases (seção 36 da especificação). Cada fase termina com testes 
 
 | Fase | Tema | Status |
 | --- | --- | --- |
-| 1 | **Fundação** — arquitetura, repositório, banco, desktop, servidor local, campanhas, salas, multiplayer, autenticação, permissões, design system | ✔ v0.1.0 |
-| 2 | Mesa virtual — mapa, grade, tokens em tempo real, dados, chat | próxima |
-| 3 | Sistemas e personagens — editor de sistemas, atributos, fichas, inventário | |
-| 4 | Combate — iniciativa, ataques, dano, condições, vida oculta, áreas | |
-| 5 | Editor de mapas avançado — terrenos com propriedades, camadas, iluminação, neblina | |
-| 6 | Automação — gatilhos e efeitos | |
-| 7 | Narrativa e ambientação — atlas, escudo do mestre, áudio | |
-| 8 | Refinamento — exportação/restauração, backups, desempenho | |
+| 1 | **Fundação**: arquitetura, repositório, banco, desktop, servidor local, campanhas, salas, multiplayer, autenticação, permissões, design system | ✔ v0.1.0 |
+| 2 | Mesa virtual: mapa, grade, tokens em tempo real, dados, chat | próxima |
+| 3 | Sistemas e personagens: editor de sistemas, atributos, fichas, inventário | |
+| 4 | Combate: iniciativa, ataques, dano, condições, vida oculta, áreas | |
+| 5 | Editor de mapas avançado: terrenos com propriedades, camadas, iluminação, neblina | |
+| 6 | Automação: gatilhos e efeitos | |
+| 7 | Narrativa e ambientação: atlas, escudo do mestre, áudio | |
+| 8 | Refinamento: exportação/restauração, backups, desempenho | |
 
 ## Pendências conhecidas (backlog)
 

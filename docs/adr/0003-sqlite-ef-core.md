@@ -1,4 +1,4 @@
-# ADR 0003 — SQLite com EF Core e pasta de dados própria
+# ADR 0003: SQLite com EF Core e pasta de dados própria
 
 **Status:** aceito · **Data:** 2026-12-04
 

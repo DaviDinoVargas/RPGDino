@@ -1,4 +1,4 @@
-# ADR 0001 — Local-first com servidor no computador do mestre
+# ADR 0001: Local-first com servidor no computador do mestre
 
 **Status:** aceito · **Data:** 2026-12-04
 
